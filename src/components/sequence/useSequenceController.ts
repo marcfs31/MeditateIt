@@ -23,6 +23,7 @@ import {
   type SequenceStage,
   type SessionAudioEngine,
 } from '../session/bridges'
+import { setWallClockSecondInterval } from '../wallClockInterval'
 import {
   cloneSequence,
   resolveStage,
@@ -301,9 +302,9 @@ export function useSequenceController(
 
   const startTimer = useCallback(() => {
     clearTimer()
-    timerRef.current = window.setInterval(() => {
+    timerRef.current = setWallClockSecondInterval((elapsed) => {
       setStageRemainingSec((prev) => {
-        if (prev <= 1) {
+        if (prev <= elapsed) {
           if (timerRef.current != null) {
             window.clearInterval(timerRef.current)
             timerRef.current = null
@@ -312,9 +313,9 @@ export function useSequenceController(
           window.setTimeout(() => advanceRef.current(), 0)
           return 0
         }
-        return prev - 1
+        return prev - elapsed
       })
-    }, 1000)
+    })
   }, [clearTimer])
 
   const applyStage = useCallback(

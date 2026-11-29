@@ -3,6 +3,10 @@ import {
   clampCrossfadeDuration,
   dualRampCrossfade,
 } from './crossfade'
+import {
+  BackgroundOutput,
+  requestPlaybackAudioSession,
+} from './backgroundOutput'
 import { DEFAULT_ENGINE_PARAMS, FREQ, GAIN, RAMP_SEC } from './constants'
 import { LayerBank } from './LayerBank'
 import { normalizeLayerEq } from './LayerEq'
@@ -42,7 +46,11 @@ type BankKey = 'a' | 'b'
 /**
  * Singleton Web Audio engine.
  *
- * Master chain: dual layer banks → masterGain → softLimiter → destination
+ * Master chain: dual layer banks → masterGain → softLimiter → output
+ *
+ * Output is a hidden `<audio>` element fed by a MediaStream when supported, so
+ * playback survives screen lock / backgrounding on phones (see
+ * {@link BackgroundOutput}); otherwise `ctx.destination` directly.
  *
  * UI should call only this class (via {@link audioEngine}): never touch raw nodes.
  */
@@ -52,6 +60,7 @@ export class AudioEngine {
   private ctx: AudioContext | null = null
   private masterGain: GainNode | null = null
   private limiter: DynamicsCompressorNode | null = null
+  private output: BackgroundOutput | null = null
   private sumBus: GainNode | null = null
   private bankA: LayerBank | null = null
   private bankB: LayerBank | null = null
@@ -92,9 +101,14 @@ export class AudioEngine {
     const ctx = this.ctx
     if (!ctx) return 'none'
     if (ctx.state === 'closed') return 'none'
-    if (ctx.state === 'running') return 'running'
+    // Re-kick the media element too: the OS may have paused it on interruption.
+    const outputPlay = this.status === 'running' ? this.output?.play() : undefined
+    if (ctx.state === 'running') {
+      await outputPlay
+      return 'running'
+    }
     try {
-      await ctx.resume()
+      await Promise.all([ctx.resume(), outputPlay])
     } catch {
       /* autoplay / gesture policy */
     }
@@ -129,9 +143,13 @@ export class AudioEngine {
     }
 
     const ctx = this.ctx!
+    // Kick off media-element playback synchronously inside the user gesture,
+    // before any await, so autoplay policy accepts it.
+    const outputPlay = this.output?.play()
     if (ctx.state === 'suspended') {
       await ctx.resume()
     }
+    await outputPlay
 
     // Prefer AudioWorklet noise when available (falls back inside NoiseLayer).
     await ensureNoiseWorklet(ctx)
@@ -176,6 +194,7 @@ export class AudioEngine {
 
     this.stopTimer = window.setTimeout(() => {
       void this.ctx?.suspend()
+      this.output?.pause()
       this.status = 'idle'
       this.stopTimer = null
     }, Math.ceil(fadeOut * 1000) + 40)
@@ -261,6 +280,8 @@ export class AudioEngine {
       throw new Error('Web Audio API unavailable')
     }
 
+    // iOS 17+: media-style session so audio keeps going when the screen locks.
+    requestPlaybackAudioSession()
     const ctx = new Ctx()
     const sumBus = ctx.createGain()
     sumBus.gain.value = 1
@@ -282,12 +303,13 @@ export class AudioEngine {
 
     sumBus.connect(masterGain)
     masterGain.connect(limiter)
-    limiter.connect(ctx.destination)
+    const output = new BackgroundOutput(ctx, limiter)
 
     this.ctx = ctx
     this.sumBus = sumBus
     this.masterGain = masterGain
     this.limiter = limiter
+    this.output = output
     this.bankA = bankA
     this.bankB = bankB
     this.active = 'a'
