@@ -10,6 +10,7 @@ import {
   messageForPresetError,
   systemPresetLabel,
 } from '../../i18n'
+import { setWallClockSecondInterval } from '../wallClockInterval'
 import { cloneRecipe } from '../../presets'
 import type { Preset, SessionRecipe } from '../../presets'
 import {
@@ -253,16 +254,16 @@ export function useSessionController(
   const startTimer = useCallback(() => {
     clearTimer()
     if (openEnded) return
-    timerRef.current = window.setInterval(() => {
+    timerRef.current = setWallClockSecondInterval((elapsed) => {
       setRemainingSec((prev) => {
         if (prev == null) return prev
-        if (prev <= 1) {
+        if (prev <= elapsed) {
           stopPlayback()
           return 0
         }
-        return prev - 1
+        return prev - elapsed
       })
-    }, 1000)
+    })
   }, [clearTimer, openEnded, stopPlayback])
 
   const togglePlay = useCallback(async () => {
@@ -474,16 +475,16 @@ export function useSessionController(
         clearTimer()
         window.setTimeout(() => {
           if (playingRef.current) {
-            timerRef.current = window.setInterval(() => {
+            timerRef.current = setWallClockSecondInterval((elapsed) => {
               setRemainingSec((prev) => {
                 if (prev == null) return prev
-                if (prev <= 1) {
+                if (prev <= elapsed) {
                   stopPlayback()
                   return 0
                 }
-                return prev - 1
+                return prev - elapsed
               })
-            }, 1000)
+            })
           }
         }, 0)
       }
