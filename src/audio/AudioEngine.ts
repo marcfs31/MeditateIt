@@ -7,6 +7,8 @@ import {
   BackgroundOutput,
   requestPlaybackAudioSession,
 } from './backgroundOutput'
+import { silentWavDataUri } from './silentAudio'
+import { isIosLikeDevice } from '../pwa/iosA2hs'
 import { DEFAULT_ENGINE_PARAMS, FREQ, GAIN, RAMP_SEC } from './constants'
 import { LayerBank } from './LayerBank'
 import { normalizeLayerEq } from './LayerEq'
@@ -303,7 +305,11 @@ export class AudioEngine {
 
     sumBus.connect(masterGain)
     masterGain.connect(limiter)
-    const output = new BackgroundOutput(ctx, limiter)
+    const output = new BackgroundOutput(ctx, limiter, {
+      // iOS suspends MediaStream playback in the background; go direct there.
+      mediaStreamRoute: !isIosLikeDevice(),
+      keepAliveSrc: silentWavDataUri(),
+    })
 
     this.ctx = ctx
     this.sumBus = sumBus

@@ -14,6 +14,17 @@
  * On iOS 17+ we additionally set `navigator.audioSession.type = 'playback'`,
  * which also makes audio ignore the silent switch, like any music app.
  *
+ * The MediaStream route is skipped on iOS: WebKit treats a MediaStream-backed
+ * element like live (WebRTC-style) media and stops it in the background, so
+ * there the graph goes straight to `ctx.destination` and relies on the
+ * playback audio session plus the keep-alive element below.
+ *
+ * On every platform a second, silent `<audio>` element with a real (looping)
+ * file source plays alongside. That is what the OS recognises as ordinary
+ * media: it keeps the iOS audio session alive while locked and gives Android
+ * its media notification / lock-screen controls (Chrome does not create one
+ * for Web Audio or MediaStream playback).
+ *
  * Everything degrades gracefully: if the stream route is unavailable or its
  * `play()` is rejected, the graph is connected straight to `ctx.destination`
  * as before.
@@ -38,6 +49,13 @@ export function requestPlaybackAudioSession(): void {
 
 export type OutputRoute = 'media-element' | 'direct'
 
+export interface BackgroundOutputOptions {
+  /** Route through a MediaStream `<audio>` element (default true). */
+  mediaStreamRoute?: boolean
+  /** Looping silent media source that keeps the OS media session alive. */
+  keepAliveSrc?: string | null
+}
+
 /**
  * Owns the last hop of the graph: `source → (media element | destination)`.
  * Call {@link play} from a user gesture (start / resume) and {@link pause}
@@ -49,12 +67,21 @@ export class BackgroundOutput {
   private streamDest: MediaStreamAudioDestinationNode | null = null
   private element: HTMLAudioElement | null = null
   private route: OutputRoute = 'direct'
+  private keepAlive: HTMLAudioElement | null = null
 
-  constructor(ctx: AudioContext, source: AudioNode) {
+  constructor(
+    ctx: AudioContext,
+    source: AudioNode,
+    options: BackgroundOutputOptions = {},
+  ) {
     this.ctx = ctx
     this.source = source
-    if (!this.tryMediaElementRoute()) {
+    const wantStream = options.mediaStreamRoute ?? true
+    if (!wantStream || !this.tryMediaElementRoute()) {
       this.connectDirect()
+    }
+    if (options.keepAliveSrc) {
+      this.keepAlive = createKeepAliveElement(options.keepAliveSrc)
     }
   }
 
@@ -68,6 +95,23 @@ export class BackgroundOutput {
    * browser refuses to play the stream.
    */
   async play(): Promise<void> {
+    // Both play() calls start synchronously, inside the caller's gesture.
+    await Promise.all([this.playMain(), this.playKeepAlive()])
+  }
+
+  /** Pause the media elements (after the engine fade-out has completed). */
+  pause(): void {
+    for (const el of [this.element, this.keepAlive]) {
+      if (!el) continue
+      try {
+        el.pause()
+      } catch {
+        /* ignore */
+      }
+    }
+  }
+
+  private async playMain(): Promise<void> {
     const el = this.element
     if (this.route !== 'media-element' || !el) return
     if (!el.paused) return
@@ -80,13 +124,16 @@ export class BackgroundOutput {
     }
   }
 
-  /** Pause the media element (after the engine fade-out has completed). */
-  pause(): void {
-    if (this.route !== 'media-element' || !this.element) return
+  private async playKeepAlive(): Promise<void> {
+    const el = this.keepAlive
+    if (!el || !el.paused) return
     try {
-      this.element.pause()
+      await el.play()
     } catch {
-      /* ignore */
+      // Not fatal: sound still plays in the foreground. Drop it so we don't
+      // keep retrying a source the browser refuses.
+      el.remove()
+      this.keepAlive = null
     }
   }
 
@@ -144,5 +191,24 @@ export class BackgroundOutput {
     }
     this.element = null
     this.streamDest = null
+  }
+}
+
+function createKeepAliveElement(src: string): HTMLAudioElement | null {
+  if (typeof document === 'undefined') return null
+  try {
+    const el = document.createElement('audio')
+    el.setAttribute('playsinline', '')
+    el.setAttribute('aria-hidden', 'true')
+    el.loop = true
+    el.preload = 'auto'
+    el.style.display = 'none'
+    // Not muted: muted media is not treated as playback by iOS / Chrome.
+    // The file itself is digital silence.
+    el.src = src
+    document.body.appendChild(el)
+    return el
+  } catch {
+    return null
   }
 }
