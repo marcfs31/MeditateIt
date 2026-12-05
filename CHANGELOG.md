@@ -4,6 +4,17 @@ All notable changes to MeditateIt are listed here. Versions follow
 [Semantic Versioning](https://semver.org/), and each release is tagged
 `vX.Y.Z` on `main`.
 
+## [Unreleased]
+
+### Added
+
+- 50 system presets, including Solfeggio Hz tones, with strings in all five
+  languages (from Fors-Corp/MeditateIt).
+
+### Changed
+
+- CI runs lint, test and build on Blacksmith runners.
+
 ## [1.1.0] — 2026-12-05
 
 ### Fixed
