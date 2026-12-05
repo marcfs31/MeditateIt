@@ -358,6 +358,14 @@
   justify-content: flex-end;
 }
 
+/* Three choices on a phone: stack them full width, primary on top. */
+@media (max-width: 30rem) {
+  .headphone-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
+
 .save-preset-btn {
   align-self: center;
   margin-top: var(--space-2);

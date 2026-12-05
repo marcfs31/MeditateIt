@@ -9,8 +9,8 @@ Not a medical device. Copy stays in listening / wellness language (softened labe
 ## Features
 
 - **Generative audio engine** — layered noise (white / pink / brown), tone (named Hz / Solfeggio ids), beat (binaural or isochronic), nature (rain / forest / shore / wind), per-layer EQ, fades, ~2s crossfade when switching while playing
-- **~50 categorized system presets** — browse chips: focus, sleep, calm, nature, beats, tones (clone any into a local user preset)
-- **Sequences** — multi-stage system paths with auto-advance + crossfade; pause freezes the stage timer
+- **23 categorized system presets** — browse chips: focus, sleep, calm, nature, beats, tones (clone any into a local user preset)
+- **Sequences** — 3 multi-stage system paths with auto-advance + crossfade; pause freezes the stage timer; save a copy as your own (no stage editor yet)
 - **Themes** — light, dark, dusk, mist, forest, or follow system (`prefers-color-scheme`); theme-color updates with the chrome
 - **5 locales** — English, Español, Català, Français, Português (endonym picker in the header)
 - **Header chrome** — language flag, theme control, and settings gear on every route
@@ -122,14 +122,14 @@ npm run lint     # oxlint
 npm test         # pure *.check.ts harness (storage, recipe/EQ, i18n, CSP smoke)
 ```
 
-`npm test` runs every `*.check.ts` via `tsx`. Covers backup parse/normalize, erase-all + retention purge, crossfade/EQ clamps, softened i18n copy (no medical claims), and CSP asserts on `index.html` / `public/_headers` (and `dist/index.html` when a build is present). No browser or Playwright.
+`npm test` runs every `*.check.ts` via `tsx`. Covers backup parse/normalize, erase-all + retention purge, crossfade/EQ clamps, layer restart during a fade-out, softened i18n copy (no medical claims), and CSP asserts on `index.html` / `public/_headers` (and `dist/index.html` when a build is present). No browser or Playwright.
 
 ## App routes
 
 | Path | Purpose |
 |------|---------|
 | `/` | Home — quick start, custom, system sequences, categorized system + saved user presets, recent sessions |
-| `/session`, `/session/:presetId` | Live session player (save preset from the session header) |
+| `/session`, `/session/:presetId` | Live session player (save preset from the session header; switch between system and saved presets) |
 | `/sequence/:sequenceId` | Multi-stage sequence player |
 | `/settings` | Export/import JSON backup (merge or replace), retention, erase-all, history |
 | `/privacy`, `/terms` | Local-first privacy stub + wellness / non-medical terms |
@@ -185,7 +185,7 @@ UI and legal strings describe a generative sound tool for personal wellness and 
 
 The public site is GitHub Pages: [https://marcfs31.github.io/MeditateIt/](https://marcfs31.github.io/MeditateIt/).
 
-`.github/workflows/pages.yml` runs on pushes to `main` of [marcfs31/MeditateIt](https://github.com/marcfs31/MeditateIt). It sets Vite `base` from the Pages project path (`/MeditateIt/`), copies `index.html` to `404.html` so client routes survive a refresh, and publishes `dist`. Local `npm run dev` and a root host stay at `/` when `PAGES_BASE` is unset.
+`.github/workflows/pages.yml` runs on pushes to `main` of [marcfs31/MeditateIt](https://github.com/marcfs31/MeditateIt). It sets Vite `base` from the Pages project path (`/MeditateIt/`), copies `index.html` to `404.html` so client routes survive a refresh (unknown routes show an in-app “Page not found”), and publishes `dist`. `.github/workflows/ci.yml` runs the same lint, test and build on every pull request. Local `npm run dev` and a root host stay at `/` when `PAGES_BASE` is unset.
 
 The CSP meta tag in `index.html` still applies in the browser. GitHub Pages does not apply `public/_headers` (Netlify-style). The old `meditateit.vercel.app` project is paused and no longer the public host.
 

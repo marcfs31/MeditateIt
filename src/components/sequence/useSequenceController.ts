@@ -68,6 +68,8 @@ export interface SequenceController {
   setMasterVolume: (value: number) => void
   acknowledgeHeadphones: () => void
   dismissHeadphoneWarning: () => void
+  /** Swap binaural stages for isochronic pulses and play (speaker-safe). */
+  playWithSpeakers: () => Promise<void>
   openSaveSequence: () => void
   dismissSaveSequence: () => void
   setSaveSequenceName: (name: string) => void
@@ -77,6 +79,24 @@ export interface SequenceController {
 
 function clamp01(n: number): number {
   return Math.min(1, Math.max(0, n))
+}
+
+function usesBinaural(recipe: SessionRecipe): boolean {
+  return recipe.beat.enabled && recipe.beat.mode === 'binaural'
+}
+
+function withSpeakerBeats(stages: ResolvedStage[]): ResolvedStage[] {
+  return stages.map((s) =>
+    usesBinaural(s.recipe)
+      ? {
+          ...s,
+          recipe: {
+            ...s.recipe,
+            beat: { ...s.recipe.beat, mode: 'isochronic' as const },
+          },
+        }
+      : s,
+  )
 }
 
 function materializeStages(resolved: ResolvedStage[]): SequenceStage[] {
@@ -123,6 +143,7 @@ export function useSequenceController(
   const resolvedRef = useRef<ResolvedStage[]>([])
   const sequenceRef = useRef<Sequence | null>(null)
   const completedRef = useRef(false)
+  const headphonesAckRef = useRef(false)
   const fadeOutRef = useRef(10)
   const sessionStartedAtRef = useRef<string | null>(null)
   const togglePlayRef = useRef<() => Promise<void>>(async () => undefined)
@@ -154,6 +175,7 @@ export function useSequenceController(
 
       setMasterVolumeState(prefs.masterVolume)
       setEngineStatus(engine.getStatus())
+      headphonesAckRef.current = prefs.preferHeadphonesAck
 
       if (!sequenceId) {
         setMissing(true)
@@ -180,13 +202,6 @@ export function useSequenceController(
       setMissing(false)
       setStatusMessage(getMessages().sequence.ready)
       setReady(true)
-
-      const needsPhones = stages.some(
-        (s) => s.recipe.beat.enabled && s.recipe.beat.mode === 'binaural',
-      )
-      if (needsPhones && !prefs.preferHeadphonesAck) {
-        setShowHeadphoneWarning(true)
-      }
     })()
 
     return () => {
@@ -407,6 +422,15 @@ export function useSequenceController(
       applyStage(0, { crossfade: false, announce: 'start' })
     }
 
+    // Binaural stages need headphones: ask before playing (Cancel = no play).
+    if (
+      !headphonesAckRef.current &&
+      resolvedRef.current.some((s) => usesBinaural(s.recipe))
+    ) {
+      setShowHeadphoneWarning(true)
+      return
+    }
+
     const engine = engineRef.current
     const stages = resolvedRef.current
     const idx = stageIndexRef.current
@@ -534,11 +558,21 @@ export function useSequenceController(
 
   const acknowledgeHeadphones = useCallback(() => {
     setShowHeadphoneWarning(false)
+    headphonesAckRef.current = true
     void persistHeadphonesAck(true)
+    if (!playingRef.current) void togglePlayRef.current()
   }, [])
 
   const dismissHeadphoneWarning = useCallback(() => {
     setShowHeadphoneWarning(false)
+  }, [])
+
+  const playWithSpeakers = useCallback(async () => {
+    setShowHeadphoneWarning(false)
+    const next = withSpeakerBeats(resolvedRef.current)
+    resolvedRef.current = next
+    setResolved(next)
+    if (!playingRef.current) await togglePlayRef.current()
   }, [])
 
   const canOverwriteSequence =
@@ -667,6 +701,7 @@ export function useSequenceController(
     setMasterVolume,
     acknowledgeHeadphones,
     dismissHeadphoneWarning,
+    playWithSpeakers,
     openSaveSequence,
     dismissSaveSequence,
     setSaveSequenceName,

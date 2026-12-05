@@ -52,6 +52,7 @@ export function SequenceControls({ session }: SequenceControlsProps) {
     setMasterVolume,
     acknowledgeHeadphones,
     dismissHeadphoneWarning,
+    playWithSpeakers,
     openSaveSequence,
     dismissSaveSequence,
     setSaveSequenceName,
@@ -278,6 +279,7 @@ export function SequenceControls({ session }: SequenceControlsProps) {
         open={showHeadphoneWarning}
         onConfirm={acknowledgeHeadphones}
         onCancel={dismissHeadphoneWarning}
+        onUseSpeakers={() => void playWithSpeakers()}
       />
 
       <SavePresetDialog

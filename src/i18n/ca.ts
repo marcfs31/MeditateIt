@@ -10,6 +10,9 @@ export const ca: Messages = {
     taglineSettings: 'Configuració',
     taglinePrivacy: 'Privadesa',
     taglineTerms: 'Termes',
+    notFoundTitle: 'Pàgina no trobada',
+    notFoundBody:
+      'No hi ha res en aquesta adreça. Potser s’ha mogut o l’enllaç té un error.',
     backHome: '← Torna a l’inici',
     backHomeShort: 'Torna a l’inici',
     homeLink: '← Inici',
@@ -237,6 +240,7 @@ export const ca: Messages = {
     headphonesBody:
       'El mode binaural reprodueix tons lleugerament diferents a cada orella perquè sentis un pols. Calen auriculars estèreo; usa el mode isòcron amb altaveus. És un efecte d’escolta, no un tractament mèdic.',
     headphonesConfirm: 'Tinc auriculars',
+    headphonesUseSpeakers: 'Fer servir altaveus',
   },
 
   session: {

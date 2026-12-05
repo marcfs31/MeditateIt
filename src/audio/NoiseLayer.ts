@@ -1,6 +1,7 @@
 import { FREQ, GAIN, RAMP_SEC } from './constants'
 import { createNoiseBuffer } from './noiseBuffers'
 import { tryCreateNoiseWorkletNode } from './noiseWorklet'
+import { DeferredTeardown } from './deferredTeardown'
 import { clamp, rampParam } from './ramp'
 import type { NoiseKind, NoiseParams } from './types'
 
@@ -20,6 +21,7 @@ export class NoiseLayer {
   private usingWorklet = false
   private kind: NoiseKind = 'pink'
   private running = false
+  private readonly teardown = new DeferredTeardown()
   private disposed = false
 
   constructor(ctx: AudioContext) {
@@ -47,6 +49,7 @@ export class NoiseLayer {
 
   start(params: NoiseParams): void {
     if (this.disposed) return
+    this.teardown.cancel()
     this.running = true
     this.applyParams(params, /*forceRestart*/ true)
   }
@@ -55,10 +58,13 @@ export class NoiseLayer {
     if (!this.running) return
     rampParam(this.gainNode.gain, 0, this.ctx.currentTime, fadeSec)
     const stopAt = this.ctx.currentTime + Math.max(RAMP_SEC.fadeMin, fadeSec) + 0.02
-    window.setTimeout(() => {
-      this.teardownSource()
-      this.running = false
-    }, Math.ceil((stopAt - this.ctx.currentTime) * 1000))
+    this.teardown.schedule(
+      Math.ceil((stopAt - this.ctx.currentTime) * 1000),
+      () => {
+        this.teardownSource()
+        this.running = false
+      },
+    )
   }
 
   setParams(params: NoiseParams): void {
@@ -71,6 +77,7 @@ export class NoiseLayer {
 
   dispose(): void {
     this.disposed = true
+    this.teardown.cancel()
     this.teardownSource()
     try {
       this.gainNode.disconnect()

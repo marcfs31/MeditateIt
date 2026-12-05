@@ -1,4 +1,5 @@
 import { FREQ, GAIN, RAMP_SEC } from './constants'
+import { DeferredTeardown } from './deferredTeardown'
 import { clamp, rampParam } from './ramp'
 import type { ToneParams } from './types'
 
@@ -14,6 +15,7 @@ export class ToneLayer {
   private osc: OscillatorNode | null = null
   private detuneOsc: OscillatorNode | null = null
   private running = false
+  private readonly teardown = new DeferredTeardown()
   private disposed = false
 
   constructor(ctx: AudioContext) {
@@ -31,6 +33,7 @@ export class ToneLayer {
 
   start(params: ToneParams): void {
     if (this.disposed) return
+    this.teardown.cancel()
     this.ensureOscillators()
     this.running = true
     this.applyParams(params)
@@ -42,10 +45,13 @@ export class ToneLayer {
     rampParam(this.gainNode.gain, 0, t, fadeSec)
     rampParam(this.detuneGain.gain, 0, t, fadeSec)
     const stopAt = t + Math.max(RAMP_SEC.fadeMin, fadeSec) + 0.02
-    window.setTimeout(() => {
-      this.teardownOscillators()
-      this.running = false
-    }, Math.ceil((stopAt - this.ctx.currentTime) * 1000))
+    this.teardown.schedule(
+      Math.ceil((stopAt - this.ctx.currentTime) * 1000),
+      () => {
+        this.teardownOscillators()
+        this.running = false
+      },
+    )
   }
 
   setParams(params: ToneParams): void {
@@ -57,6 +63,7 @@ export class ToneLayer {
 
   dispose(): void {
     this.disposed = true
+    this.teardown.cancel()
     this.teardownOscillators()
     try {
       this.gainNode.disconnect()

@@ -10,6 +10,7 @@ import { ThemePicker } from './components/ThemePicker'
 import type { Messages } from './i18n'
 import { useI18n } from './i18n/useI18n'
 import HomePage from './pages/HomePage'
+import NotFoundPage from './pages/NotFoundPage'
 import PrivacyPage from './pages/PrivacyPage'
 import SequencePage from './pages/SequencePage'
 import SessionPage from './pages/SessionPage'
@@ -80,6 +81,7 @@ function App() {
           <Route path="/session" element={<SessionPage />} />
           <Route path="/session/:presetId" element={<SessionPage />} />
           <Route path="/sequence/:sequenceId" element={<SequencePage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
 
