@@ -8,6 +8,13 @@ retroactively from the git history.
 
 ## [Unreleased]
 
+## [1.3.0] — 2026-12-05
+
+### Added
+
+- The Fors Corp logo in the footer ("Made by"), in all five languages. The
+  wordmark follows the active theme, so it reads in light and dark themes.
+
 ## [1.2.0] — 2026-12-05
 
 ### Added
@@ -152,7 +159,8 @@ First public release, hosted on GitHub Pages.
 - System preset recipes with local persistence.
 - Home and live session screens wired to the audio engine and presets.
 
-[Unreleased]: https://github.com/marcfs31/MeditateIt/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/marcfs31/MeditateIt/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/marcfs31/MeditateIt/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/marcfs31/MeditateIt/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/marcfs31/MeditateIt/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/marcfs31/MeditateIt/compare/v0.7.0...v1.0.0

@@ -18,6 +18,7 @@ export const ca: Messages = {
     homeLink: '← Inici',
     privacy: 'Privadesa',
     terms: 'Termes',
+    madeBy: 'Creat per',
     settings: 'Configuració',
     disclaimer:
       'MeditateIt és una eina de so generatiu per al benestar personal i la concentració. No és un dispositiu mèdic i no està pensada per diagnosticar, tractar, curar ni prevenir cap afecció.',

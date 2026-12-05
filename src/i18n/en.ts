@@ -19,6 +19,7 @@ export const en = {
     homeLink: '← Home',
     privacy: 'Privacy',
     terms: 'Terms',
+    madeBy: 'Made by',
     settings: 'Settings',
     disclaimer:
       'MeditateIt is a generative sound tool for personal wellness and focus. It is not a medical device and is not intended to diagnose, treat, cure, or prevent any condition.',
