@@ -16,11 +16,14 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const CSP_NEEDLE = 'Content-Security-Policy'
 const DEFAULT_SRC = "default-src 'self'"
 const WORKER_SRC = "worker-src 'self'"
+// Silent keep-alive WAV for background playback is a data: URL (silentAudio.ts).
+const MEDIA_SRC = "media-src 'self' data:"
 
 function assertCspBlob(label: string, text: string): void {
   assert(text.includes(CSP_NEEDLE), `${label}: missing Content-Security-Policy`)
   assert(text.includes(DEFAULT_SRC), `${label}: missing default-src 'self'`)
   assert(text.includes(WORKER_SRC), `${label}: missing worker-src 'self'`)
+  assert(text.includes(MEDIA_SRC), `${label}: missing media-src 'self' data:`)
 }
 
 const indexHtml = readFileSync(join(root, 'index.html'), 'utf8')
