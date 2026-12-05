@@ -9,7 +9,7 @@ Not a medical device. Copy stays in listening / wellness language (softened labe
 ## Features
 
 - **Generative audio engine** — layered noise (white / pink / brown), tone (named Hz / Solfeggio ids), beat (binaural or isochronic), nature (rain / forest / shore / wind), per-layer EQ, fades, ~2s crossfade when switching while playing
-- **23 categorized system presets** — browse chips: focus, sleep, calm, nature, beats, tones (clone any into a local user preset)
+- **50 categorized system presets** — browse chips: focus, sleep, calm, nature, beats, tones (clone any into a local user preset)
 - **Sequences** — 3 multi-stage system paths with auto-advance + crossfade; pause freezes the stage timer; save a copy as your own (no stage editor yet)
 - **Themes** — light, dark, dusk, mist, forest, or follow system (`prefers-color-scheme`); theme-color updates with the chrome
 - **5 locales** — English, Español, Català, Français, Português (endonym picker in the header)
