@@ -13,6 +13,17 @@ retroactively from the git history.
 - `AGENTS.md` with the repo's commands, conventions and release rules.
 - Changelog entries for every release back to 0.1.0.
 
+## [Unreleased]
+
+### Added
+
+- 50 system presets, including Solfeggio Hz tones, with strings in all five
+  languages (from Fors-Corp/MeditateIt).
+
+### Changed
+
+- CI runs lint, test and build on Blacksmith runners.
+
 ## [1.1.0] — 2026-12-05
 
 ### Fixed
