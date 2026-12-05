@@ -1,8 +1,17 @@
 # Changelog
 
-All notable changes to MeditateIt are listed here. Versions follow
-[Semantic Versioning](https://semver.org/), and each release is tagged
-`vX.Y.Z` on `main`.
+All notable changes to MeditateIt are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow
+[Semantic Versioning](https://semver.org/), and each release has an annotated
+`vX.Y.Z` tag on `main`. Versions before 1.1.0 were tagged and described
+retroactively from the git history.
+
+## [Unreleased]
+
+### Added
+
+- `AGENTS.md` with the repo's commands, conventions and release rules.
+- Changelog entries for every release back to 0.1.0.
 
 ## [1.1.0] — 2026-12-05
 
@@ -38,5 +47,109 @@ All notable changes to MeditateIt are listed here. Versions follow
 
 ## [1.0.0] — 2026-11-19
 
-First public release on GitHub Pages. Earlier pre-releases are tagged
-`v0.1.0` to `v0.7.0`.
+First public release, hosted on GitHub Pages.
+
+### Added
+
+- The app is published on GitHub Pages at `/MeditateIt/`, built and deployed
+  by a workflow that lints, tests and builds on every push to `main`.
+- Mobile-ready PWA chrome: an Install button in the header and a smarter
+  service-worker update prompt.
+- README with a feature list and a generated architecture diagram.
+
+### Changed
+
+- Header controls and the preset list use rounded chrome.
+
+### Removed
+
+- Vercel hosting. GitHub Pages is the only public host.
+
+## [0.7.0] — 2026-11-11
+
+### Added
+
+- Language switch at the top of the app, with browser language auto-detect.
+- Remaining UI strings and Hz helpers moved into the message catalog.
+- Theme control in the header chrome.
+- Vercel SPA config with security headers.
+
+### Fixed
+
+- Critical and High audit findings in i18n, privacy and EEG band names.
+- The header shows the effective locale flag and a settings gear.
+- The header language control is always visible; the duplicate language notes
+  in Settings are gone.
+
+## [0.6.0] — 2026-11-09
+
+### Added
+
+- Expanded system tracks, grouped into categories with search.
+
+## [0.5.0] — 2026-11-09
+
+### Added
+
+- Light and dark themes plus named calm themes.
+- Spanish, Catalan, French and Portuguese, with a live language preference.
+
+## [0.4.0] — 2026-11-09
+
+### Added
+
+- Save, list and delete your own sequences, included in backups.
+- English message catalog with stable error codes.
+- Replay links on Home.
+- Erase-all, session history retention and a clearer backup description.
+- Audio resumes when the tab becomes visible again, Media Session gains Stop,
+  and the noise worklet is hash-pinned.
+- `npm test` check harness.
+
+### Fixed
+
+- Backup import and stored recipes are validated and bounded, so a crafted
+  backup can't inject bad data.
+- Focus is trapped in modals and the import control shows focus.
+- Stricter CSP, accessible preset chips and a safer PWA update flow.
+- Clinical-sounding copy softened; privacy and terms stubs added.
+- Fraunces and Figtree fonts are self-hosted instead of loaded from Google.
+
+## [0.3.0] — 2026-11-09
+
+### Added
+
+- Procedural nature layer: rain, shore, wind and forest.
+- About 2 second crossfade when switching presets while playing, and Media
+  Session controls.
+- Noise generated in an AudioWorklet, plus offline PWA polish.
+- Multi-stage sequence player with system templates.
+- Backup export/import and session history.
+- Per-layer 3-band EQ with session controls.
+
+## [0.2.0] — 2026-11-09
+
+### Added
+
+- Installable PWA.
+- Save your own presets from the session screen.
+
+## [0.1.0] — 2026-11-09
+
+### Added
+
+- Vite + React + TypeScript app shell.
+- Web Audio engine with noise, tone and binaural/isochronic beat layers.
+- System preset recipes with local persistence.
+- Home and live session screens wired to the audio engine and presets.
+
+[Unreleased]: https://github.com/marcfs31/MeditateIt/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/marcfs31/MeditateIt/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/marcfs31/MeditateIt/compare/v0.7.0...v1.0.0
+[0.7.0]: https://github.com/marcfs31/MeditateIt/compare/v0.6.0...v0.7.0
+[0.6.0]: https://github.com/marcfs31/MeditateIt/compare/v0.5.0...v0.6.0
+[0.5.0]: https://github.com/marcfs31/MeditateIt/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/marcfs31/MeditateIt/compare/v0.3.0...v0.4.0
+[0.3.0]: https://github.com/marcfs31/MeditateIt/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/marcfs31/MeditateIt/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/marcfs31/MeditateIt/commits/v0.1.0
