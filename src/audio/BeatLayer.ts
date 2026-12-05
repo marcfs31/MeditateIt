@@ -1,4 +1,5 @@
 import { FREQ, GAIN, RAMP_SEC } from './constants'
+import { DeferredTeardown } from './deferredTeardown'
 import { clamp, rampParam } from './ramp'
 import type { BeatMode, BeatParams } from './types'
 import { BINAURAL_REQUIRES_HEADPHONES } from './types'
@@ -16,6 +17,7 @@ export class BeatLayer {
   private readonly output: GainNode
   private mode: BeatMode = 'off'
   private running = false
+  private readonly teardown = new DeferredTeardown()
   private disposed = false
 
   // Binaural nodes
@@ -47,6 +49,7 @@ export class BeatLayer {
 
   start(params: BeatParams): void {
     if (this.disposed) return
+    this.teardown.cancel()
     this.running = true
     this.applyParams(params, /*forceRebuild*/ true)
   }
@@ -56,11 +59,14 @@ export class BeatLayer {
     rampParam(this.output.gain, 0, this.ctx.currentTime, fadeSec)
     const stopAt =
       this.ctx.currentTime + Math.max(RAMP_SEC.fadeMin, fadeSec) + 0.02
-    window.setTimeout(() => {
-      this.teardownAll()
-      this.running = false
-      this.mode = 'off'
-    }, Math.ceil((stopAt - this.ctx.currentTime) * 1000))
+    this.teardown.schedule(
+      Math.ceil((stopAt - this.ctx.currentTime) * 1000),
+      () => {
+        this.teardownAll()
+        this.running = false
+        this.mode = 'off'
+      },
+    )
   }
 
   setParams(params: BeatParams): void {
@@ -71,6 +77,7 @@ export class BeatLayer {
 
   dispose(): void {
     this.disposed = true
+    this.teardown.cancel()
     this.teardownAll()
     try {
       this.output.disconnect()

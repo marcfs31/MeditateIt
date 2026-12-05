@@ -10,6 +10,9 @@ export const pt: Messages = {
     taglineSettings: 'Definições',
     taglinePrivacy: 'Privacidade',
     taglineTerms: 'Termos',
+    notFoundTitle: 'Página não encontrada',
+    notFoundBody:
+      'Não há nada neste endereço. Pode ter mudado ou o link pode ter um erro.',
     backHome: '← Voltar ao início',
     backHomeShort: 'Voltar ao início',
     homeLink: '← Início',
@@ -237,6 +240,7 @@ export const pt: Messages = {
     headphonesBody:
       'O modo binaural reproduz tons ligeiramente diferentes em cada ouvido para ouvires um pulso. São precisos auscultadores estéreo; usa o modo isócrono com altifalantes. Isto é um efeito de escuta, não um tratamento médico.',
     headphonesConfirm: 'Tenho auscultadores',
+    headphonesUseSpeakers: 'Usar altifalantes',
   },
 
   session: {

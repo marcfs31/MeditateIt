@@ -5,12 +5,18 @@ interface HeadphoneWarningProps {
   open: boolean
   onConfirm: () => void
   onCancel: () => void
+  /**
+   * Optional — play now with binaural beats swapped for isochronic pulses
+   * (speaker-safe). Shown when the dialog gates a Play press.
+   */
+  onUseSpeakers?: () => void
 }
 
 export function HeadphoneWarning({
   open,
   onConfirm,
   onCancel,
+  onUseSpeakers,
 }: HeadphoneWarningProps) {
   const { messages } = useI18n()
   const panelRef = useModalDialogFocus(open, onCancel, {
@@ -42,6 +48,15 @@ export function HeadphoneWarning({
           <button type="button" className="btn btn-ghost" onClick={onCancel}>
             {messages.dialogs.cancel}
           </button>
+          {onUseSpeakers && (
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={onUseSpeakers}
+            >
+              {messages.dialogs.headphonesUseSpeakers}
+            </button>
+          )}
           <button type="button" className="btn btn-primary" onClick={onConfirm}>
             {messages.dialogs.headphonesConfirm}
           </button>

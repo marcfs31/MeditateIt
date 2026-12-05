@@ -10,6 +10,9 @@ export const es: Messages = {
     taglineSettings: 'Ajustes',
     taglinePrivacy: 'Privacidad',
     taglineTerms: 'Términos',
+    notFoundTitle: 'Página no encontrada',
+    notFoundBody:
+      'No hay nada en esta dirección. Puede que se haya movido o que el enlace tenga un error.',
     backHome: '← Volver al inicio',
     backHomeShort: 'Volver al inicio',
     homeLink: '← Inicio',
@@ -237,6 +240,7 @@ export const es: Messages = {
     headphonesBody:
       'El modo binaural reproduce tonos ligeramente distintos en cada oído para que oigas un pulso. Se necesitan auriculares estéreo; usa el modo isócrono con altavoces. Es un efecto de escucha, no un tratamiento médico.',
     headphonesConfirm: 'Tengo auriculares',
+    headphonesUseSpeakers: 'Usar altavoces',
   },
 
   session: {
