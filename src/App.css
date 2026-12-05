@@ -1097,6 +1097,24 @@
   color: var(--accent);
 }
 
+/* Fors Corp lockup: wordmark takes the theme's ink, accent stays brand blue. */
+.app-footer-maker {
+  margin: var(--space-2) 0 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.fors-corp-logo {
+  display: block;
+  height: 1.5rem;
+  width: auto;
+  color: var(--ink);
+  opacity: 0.85;
+}
+
 /* —— Session page chrome —— */
 
 .session-page {

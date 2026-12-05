@@ -18,6 +18,7 @@ export const pt: Messages = {
     homeLink: '← Início',
     privacy: 'Privacidade',
     terms: 'Termos',
+    madeBy: 'Criado por',
     settings: 'Definições',
     disclaimer:
       'O MeditateIt é uma ferramenta de som generativo para bem-estar pessoal e concentração. Não é um dispositivo médico e não se destina a diagnosticar, tratar, curar ou prevenir qualquer condição.',
