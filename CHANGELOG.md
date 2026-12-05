@@ -8,21 +8,19 @@ retroactively from the git history.
 
 ## [Unreleased]
 
+## [1.2.0] — 2026-12-05
+
 ### Added
 
+- 50 system presets, including the full Solfeggio set with Hz in titles,
+  with strings in all five languages (from Fors-Corp/MeditateIt).
 - `AGENTS.md` with the repo's commands, conventions and release rules.
 - Changelog entries for every release back to 0.1.0.
-
-## [Unreleased]
-
-### Added
-
-- 50 system presets, including Solfeggio Hz tones, with strings in all five
-  languages (from Fors-Corp/MeditateIt).
 
 ### Changed
 
 - CI runs lint, test and build on Blacksmith runners.
+- README states the new catalog size (50 presets).
 
 ## [1.1.0] — 2026-12-05
 
@@ -154,7 +152,8 @@ First public release, hosted on GitHub Pages.
 - System preset recipes with local persistence.
 - Home and live session screens wired to the audio engine and presets.
 
-[Unreleased]: https://github.com/marcfs31/MeditateIt/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/marcfs31/MeditateIt/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/marcfs31/MeditateIt/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/marcfs31/MeditateIt/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/marcfs31/MeditateIt/compare/v0.7.0...v1.0.0
 [0.7.0]: https://github.com/marcfs31/MeditateIt/compare/v0.6.0...v0.7.0
