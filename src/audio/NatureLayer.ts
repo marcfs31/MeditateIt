@@ -1,6 +1,7 @@
 import { FREQ, GAIN, RAMP_SEC } from './constants'
 import { IMPULSE_PUMP_MS, planImpulses } from './impulseSchedule'
 import { createNoiseBuffer } from './noiseBuffers'
+import { DeferredTeardown } from './deferredTeardown'
 import { clamp, rampParam } from './ramp'
 import type { NatureParams, NatureSoundId } from './types'
 
@@ -27,6 +28,7 @@ export class NatureLayer {
   private windLfo: OscillatorNode | null = null
   private soundId: NatureSoundId | null = null
   private running = false
+  private readonly teardown = new DeferredTeardown()
   private disposed = false
   private impulseTimer: number | null = null
   /** Impulses scheduled ahead of time (cancelled on sound change / stop). */
@@ -66,6 +68,7 @@ export class NatureLayer {
 
   start(params: NatureParams): void {
     if (this.disposed) return
+    this.teardown.cancel()
     this.running = true
     this.applyParams(params, /*forceRestart*/ true)
   }
@@ -75,10 +78,13 @@ export class NatureLayer {
     rampParam(this.output.gain, 0, this.ctx.currentTime, fadeSec)
     const stopAt =
       this.ctx.currentTime + Math.max(RAMP_SEC.fadeMin, fadeSec) + 0.02
-    window.setTimeout(() => {
-      this.teardownGraph()
-      this.running = false
-    }, Math.ceil((stopAt - this.ctx.currentTime) * 1000))
+    this.teardown.schedule(
+      Math.ceil((stopAt - this.ctx.currentTime) * 1000),
+      () => {
+        this.teardownGraph()
+        this.running = false
+      },
+    )
   }
 
   setParams(params: NatureParams): void {
@@ -92,6 +98,7 @@ export class NatureLayer {
 
   dispose(): void {
     this.disposed = true
+    this.teardown.cancel()
     this.teardownGraph()
     try {
       this.output.disconnect()

@@ -19,6 +19,7 @@ import {
   createSessionAudio,
   loadSessionPrefs,
   loadSystemPresets,
+  loadUserPresets,
   persistHeadphonesAck,
   persistMasterVolume,
   persistUserPreset,
@@ -49,6 +50,8 @@ export interface SessionController {
   openEnded: boolean
   headphonesAck: boolean
   showHeadphoneWarning: boolean
+  /** True when the headphone dialog is holding back a Play press. */
+  headphoneWarningForPlay: boolean
   showSavePreset: boolean
   savePresetName: string
   savePresetError: string | null
@@ -77,6 +80,8 @@ export interface SessionController {
   resetLayerEq: (layer: EqLayerId) => void
   acknowledgeHeadphones: () => void
   dismissHeadphoneWarning: () => void
+  /** Swap binaural beats for isochronic pulses and play (speaker-safe). */
+  playWithSpeakers: () => Promise<void>
   openSavePreset: () => void
   dismissSavePreset: () => void
   setSavePresetName: (name: string) => void
@@ -86,6 +91,10 @@ export interface SessionController {
 
 function clamp01(n: number): number {
   return Math.min(1, Math.max(0, n))
+}
+
+function usesBinaural(recipe: SessionRecipe): boolean {
+  return recipe.beat.enabled && recipe.beat.mode === 'binaural'
 }
 
 export function useSessionController(
@@ -98,12 +107,16 @@ export function useSessionController(
   )
   const [playing, setPlaying] = useState(false)
   const [crossfading, setCrossfading] = useState(false)
-  const [switchablePresets] = useState<Preset[]>(() => loadSystemPresets())
+  const [switchablePresets, setSwitchablePresets] = useState<Preset[]>(() =>
+    loadSystemPresets(),
+  )
   const [masterVolume, setMasterVolumeState] = useState(0.45)
   const [remainingSec, setRemainingSec] = useState<number | null>(10 * 60)
   const [openEnded, setOpenEndedState] = useState(false)
   const [headphonesAck, setHeadphonesAck] = useState(false)
   const [showHeadphoneWarning, setShowHeadphoneWarning] = useState(false)
+  const [headphoneWarningForPlay, setHeadphoneWarningForPlay] =
+    useState(false)
   const [showSavePreset, setShowSavePreset] = useState(false)
   const [savePresetName, setSavePresetName] = useState('')
   const [savePresetError, setSavePresetError] = useState<string | null>(null)
@@ -122,6 +135,7 @@ export function useSessionController(
   const togglePlayRef = useRef<() => Promise<void>>(async () => undefined)
   const stopPlaybackRef = useRef<() => void>(() => undefined)
   const openEndedRef = useRef(openEnded)
+  const headphonesAckRef = useRef(false)
   const configuredDurationRef = useRef<number | null>(10 * 60)
   /** ISO start time of the current play bout; null when idle. */
   const sessionStartedAtRef = useRef<string | null>(null)
@@ -158,20 +172,26 @@ export function useSessionController(
     engineRef.current = engine
 
     ;(async () => {
-      const [prefs, resolved] = await Promise.all([
+      const [prefs, resolved, userPresets] = await Promise.all([
         loadSessionPrefs(),
         resolveSessionPreset(routePresetId),
+        loadUserPresets(),
       ])
       if (cancelled) return
+
+      // Saved presets first, then the system catalog.
+      setSwitchablePresets([...userPresets, ...loadSystemPresets()])
 
       setEngineStatus(engine.getStatus())
       setMasterVolumeState(prefs.masterVolume)
       setHeadphonesAck(prefs.preferHeadphonesAck)
+      headphonesAckRef.current = prefs.preferHeadphonesAck
 
       setPreset(resolved)
       setRecipe(cloneRecipe(resolved.recipe))
       const open = resolved.defaultDurationSec == null
       setOpenEndedState(open)
+      openEndedRef.current = open
       configuredDurationRef.current = open ? null : resolved.defaultDurationSec
       setRemainingSec(open ? null : resolved.defaultDurationSec)
       setReady(true)
@@ -253,7 +273,9 @@ export function useSessionController(
 
   const startTimer = useCallback(() => {
     clearTimer()
-    if (openEnded) return
+    // Read the ref, not state: callers (open-ended toggle, duration chips)
+    // change the flag in the same tick, before React re-renders.
+    if (openEndedRef.current) return
     timerRef.current = setWallClockSecondInterval((elapsed) => {
       setRemainingSec((prev) => {
         if (prev == null) return prev
@@ -264,7 +286,7 @@ export function useSessionController(
         return prev - elapsed
       })
     })
-  }, [clearTimer, openEnded, stopPlayback])
+  }, [clearTimer, stopPlayback])
 
   const togglePlay = useCallback(async () => {
     if (playing) {
@@ -274,6 +296,13 @@ export function useSessionController(
 
     const engine = engineRef.current
     if (!engine) return
+
+    // Binaural presets need headphones: ask before the first play.
+    if (usesBinaural(recipeRef.current) && !headphonesAckRef.current) {
+      setHeadphoneWarningForPlay(true)
+      setShowHeadphoneWarning(true)
+      return
+    }
 
     pushToEngine(recipeRef.current, masterRef.current)
     await engine.start(recipeRef.current.fadeInSec)
@@ -292,7 +321,10 @@ export function useSessionController(
     }
     setMediaSessionPlaybackState('playing')
     if (!openEnded && (remainingSec == null || remainingSec <= 0)) {
-      setRemainingSec(preset.defaultDurationSec ?? 10 * 60)
+      // Replay after the timer ran out: reuse the length the listener chose.
+      setRemainingSec(
+        configuredDurationRef.current ?? preset.defaultDurationSec ?? 10 * 60,
+      )
     }
     startTimer()
   }, [
@@ -412,6 +444,7 @@ export function useSessionController(
       if (!playingRef.current) {
         const open = next.defaultDurationSec == null
         setOpenEndedState(open)
+        openEndedRef.current = open
         configuredDurationRef.current = open ? null : next.defaultDurationSec
         setRemainingSec(open ? null : next.defaultDurationSec)
       }
@@ -448,6 +481,7 @@ export function useSessionController(
   const setOpenEnded = useCallback(
     (open: boolean) => {
       setOpenEndedState(open)
+      openEndedRef.current = open
       if (open) {
         configuredDurationRef.current = null
         setRemainingSec(null)
@@ -469,27 +503,12 @@ export function useSessionController(
     (minutes: number) => {
       const sec = Math.max(1, Math.round(minutes)) * 60
       setOpenEndedState(false)
+      openEndedRef.current = false
       configuredDurationRef.current = sec
       setRemainingSec(sec)
-      if (playingRef.current) {
-        clearTimer()
-        window.setTimeout(() => {
-          if (playingRef.current) {
-            timerRef.current = setWallClockSecondInterval((elapsed) => {
-              setRemainingSec((prev) => {
-                if (prev == null) return prev
-                if (prev <= elapsed) {
-                  stopPlayback()
-                  return 0
-                }
-                return prev - elapsed
-              })
-            })
-          }
-        }, 0)
-      }
+      if (playingRef.current) startTimer()
     },
-    [clearTimer, stopPlayback],
+    [startTimer],
   )
 
   const toggleLayer = useCallback(
@@ -665,8 +684,15 @@ export function useSessionController(
 
   const acknowledgeHeadphones = useCallback(() => {
     setHeadphonesAck(true)
+    headphonesAckRef.current = true
     setShowHeadphoneWarning(false)
     void persistHeadphonesAck(true)
+    if (headphoneWarningForPlay) {
+      // The dialog was holding back Play; the recipe is already binaural.
+      setHeadphoneWarningForPlay(false)
+      void togglePlayRef.current()
+      return
+    }
     updateRecipe((r) => ({
       ...r,
       beat: {
@@ -675,10 +701,23 @@ export function useSessionController(
         enabled: true,
       },
     }))
-  }, [updateRecipe])
+  }, [headphoneWarningForPlay, updateRecipe])
 
   const dismissHeadphoneWarning = useCallback(() => {
     setShowHeadphoneWarning(false)
+    setHeadphoneWarningForPlay(false)
+  }, [])
+
+  const playWithSpeakers = useCallback(async () => {
+    setShowHeadphoneWarning(false)
+    setHeadphoneWarningForPlay(false)
+    const next: SessionRecipe = {
+      ...recipeRef.current,
+      beat: { ...recipeRef.current.beat, mode: 'isochronic', enabled: true },
+    }
+    recipeRef.current = next
+    setRecipe(next)
+    await togglePlayRef.current()
   }, [])
 
   const canOverwritePreset =
@@ -725,6 +764,10 @@ export function useSessionController(
           defaultDurationSec: durationForSave(),
         })
         setPreset(saved)
+        setSwitchablePresets((list) => [
+          saved,
+          ...list.filter((p) => p.id !== saved.id),
+        ])
         setRecipe(cloneRecipe(saved.recipe))
         setShowSavePreset(false)
       } catch (err) {
@@ -757,6 +800,7 @@ export function useSessionController(
     openEnded,
     headphonesAck,
     showHeadphoneWarning,
+    headphoneWarningForPlay,
     showSavePreset,
     savePresetName,
     savePresetError,
@@ -784,6 +828,7 @@ export function useSessionController(
     resetLayerEq,
     acknowledgeHeadphones,
     dismissHeadphoneWarning,
+    playWithSpeakers,
     openSavePreset,
     dismissSavePreset,
     setSavePresetName,

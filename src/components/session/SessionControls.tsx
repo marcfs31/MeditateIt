@@ -76,6 +76,7 @@ export function SessionControls({ session }: SessionControlsProps) {
     remainingSec,
     openEnded,
     showHeadphoneWarning,
+    headphoneWarningForPlay,
     showSavePreset,
     savePresetName,
     savePresetError,
@@ -103,6 +104,7 @@ export function SessionControls({ session }: SessionControlsProps) {
     resetLayerEq,
     acknowledgeHeadphones,
     dismissHeadphoneWarning,
+    playWithSpeakers,
     openSavePreset,
     dismissSavePreset,
     setSavePresetName,
@@ -538,6 +540,9 @@ export function SessionControls({ session }: SessionControlsProps) {
         open={showHeadphoneWarning}
         onConfirm={acknowledgeHeadphones}
         onCancel={dismissHeadphoneWarning}
+        onUseSpeakers={
+          headphoneWarningForPlay ? () => void playWithSpeakers() : undefined
+        }
       />
       <SavePresetDialog
         open={showSavePreset}

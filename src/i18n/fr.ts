@@ -10,6 +10,9 @@ export const fr: Messages = {
     taglineSettings: 'Réglages',
     taglinePrivacy: 'Confidentialité',
     taglineTerms: 'Conditions',
+    notFoundTitle: 'Page introuvable',
+    notFoundBody:
+      'Il n’y a rien à cette adresse. Elle a peut-être changé, ou le lien contient une erreur.',
     backHome: '← Retour à l’accueil',
     backHomeShort: 'Retour à l’accueil',
     homeLink: '← Accueil',
@@ -291,6 +294,7 @@ export const fr: Messages = {
     headphonesBody:
       'Le mode binaural joue des tons légèrement différents dans chaque oreille pour entendre une pulsation. Un casque stéréo est requis ; utilisez le mode isochrone pour les enceintes. C’est un effet d’écoute, pas un traitement médical.',
     headphonesConfirm: 'J’ai un casque',
+    headphonesUseSpeakers: 'Utiliser les enceintes',
   },
 
   session: {

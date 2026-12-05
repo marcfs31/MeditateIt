@@ -11,6 +11,9 @@ export const en = {
     taglineSettings: 'Settings',
     taglinePrivacy: 'Privacy',
     taglineTerms: 'Terms',
+    notFoundTitle: 'Page not found',
+    notFoundBody:
+      'There is nothing at this address. It may have moved, or the link may be mistyped.',
     backHome: '← Back home',
     backHomeShort: 'Back home',
     homeLink: '← Home',
@@ -304,6 +307,7 @@ export const en = {
     headphonesBody:
       'Binaural mode plays slightly different tones in each ear so you hear a pulse. Stereo headphones are required; use isochronic mode for speakers. This is a listening effect, not a medical treatment.',
     headphonesConfirm: 'I have headphones',
+    headphonesUseSpeakers: 'Use speakers instead',
   },
 
   session: {
