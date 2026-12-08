@@ -8,6 +8,11 @@ retroactively from the git history.
 
 ## [Unreleased]
 
+### Changed
+
+- CI runs on GitHub-hosted runners again. No Blacksmith runner serves this
+  repository, so every CI job waited a day for one and was cancelled.
+
 ## [1.3.0] — 2026-12-05
 
 ### Added
