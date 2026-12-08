@@ -21,7 +21,7 @@ function assert(cond: boolean, msg: string): void {
   if (!cond) throw new Error(msg)
 }
 
-installMemoryLocalStorage()
+const store = installMemoryLocalStorage()
 
 await updatePrefs({
   masterVolume: 0.77,
@@ -78,7 +78,14 @@ const purged = await applySessionHistoryRetention(
   Date.parse('2026-11-09T12:00:00.000Z'),
 )
 assert(purged.length === 1 && purged[0]!.id === 'new', 'TTL purge keeps recent only')
-assert((await listSessionHistory()).length === 1, 'purged history persisted')
+// Read storage directly: listSessionHistory() re-applies retention against
+// the real clock, so it would hide a missing write and expire these fixed
+// dates once 30 days pass.
+const stored = await readJson<{ id: string }[]>(STORAGE_KEYS.sessionHistory)
+assert(
+  stored?.length === 1 && stored[0]!.id === 'new',
+  'purged history persisted',
+)
 assert((await loadHistoryRetentionDays()) === 30, 'retention setting intact')
 
 const erased = await eraseAllLocalData()
@@ -88,6 +95,7 @@ assert(
 )
 for (const key of Object.values(STORAGE_KEYS)) {
   assert(erased.removedKeys.includes(key), `erase listed ${key}`)
+  assert(!store.has(key), `erase left ${key} in storage`)
 }
 assert(erased.cachesCleared === false, 'default erase skips caches')
 assert(erased.serviceWorkersUnregistered === 0, 'default erase skips SW')
