@@ -149,12 +149,32 @@ export function readStoredLocalePreference(): LocaleCode | null {
 }
 
 /**
- * Bootstrap locale before first paint: stored preference, else browser, else en.
+ * Locale requested in the page URL (`?lang=es`), e.g. by a site that embeds
+ * MeditateIt and wants it to match its own language. Only exact supported codes
+ * (or a BCP-47 tag that maps to one) are accepted; anything else is ignored.
+ */
+export function readUrlLocale(search: string | null | undefined): LocaleCode | null {
+  if (!search) return null
+  try {
+    return matchLocale(new URLSearchParams(search).get('lang'))
+  } catch {
+    return null
+  }
+}
+
+function currentSearch(): string {
+  return typeof window !== 'undefined' && window.location ? window.location.search : ''
+}
+
+/**
+ * Bootstrap locale before first paint: `?lang=` in the URL, else stored
+ * preference, else browser, else en. The URL language applies to this visit
+ * only and is not saved; picking a language in Settings still saves as usual.
  * Safe to call from `main.tsx`.
  */
-export function bootstrapLocale(): LocaleCode {
-  const stored = readStoredLocalePreference()
-  return applyLocalePreference(stored)
+export function bootstrapLocale(search: string = currentSearch()): LocaleCode {
+  const fromUrl = readUrlLocale(search)
+  return applyLocalePreference(fromUrl ?? readStoredLocalePreference())
 }
 
 /** System preset display name via catalog (falls back to stored EN name). */

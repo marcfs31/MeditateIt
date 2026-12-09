@@ -6,6 +6,8 @@ import assert from 'node:assert/strict'
 import {
   allCatalogs,
   applyLocalePreference,
+  bootstrapLocale,
+  readUrlLocale,
   detectBrowserLocale,
   getLocale,
   getLocalePreference,
@@ -200,5 +202,23 @@ assert.doesNotMatch(ca.settings.imported('x', 2, 2, 2), /entradaes/)
 assert.doesNotMatch(ca.settings.retentionUpdated('x', 2), /conservadaes/)
 assert.match(es.settings.exported(2, 2, 2), /sesiones/)
 assert.doesNotMatch(es.settings.exported(2, 2, 2), /sesiónes/)
+
+// ?lang= from an embedding page (e.g. ?lang=ca) wins for this visit only.
+assert.equal(readUrlLocale('?lang=ca'), 'ca')
+assert.equal(readUrlLocale('?lang=es-ES'), 'es')
+assert.equal(readUrlLocale('?foo=1&lang=PT'), 'pt')
+assert.equal(readUrlLocale('?lang=de'), null)
+assert.equal(readUrlLocale('?lang=<script>'), null)
+assert.equal(readUrlLocale(''), null)
+assert.equal(readUrlLocale(undefined), null)
+{
+  const before = getLocale()
+  assert.equal(bootstrapLocale('?lang=ca'), 'ca')
+  assert.equal(getLocale(), 'ca')
+  assert.equal(getLocalePreference(), 'ca')
+  assert.equal(bootstrapLocale('?lang=xx'), resolveLocale(null))
+  setActiveLocale(before)
+  applyLocalePreference(null)
+}
 
 console.log(`i18n.check: ok (${LOCALES.join(', ')}; ${enPaths.length} leaves)`)

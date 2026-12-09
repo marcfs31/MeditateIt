@@ -8,6 +8,16 @@ retroactively from the git history.
 
 ## [Unreleased]
 
+## [1.4.0] — 2026-12-09
+
+### Added
+
+- Open MeditateIt in a given language with `?lang=` in the address (for
+  example `https://marcfs31.github.io/MeditateIt/?lang=ca`). It applies to that
+  visit only and isn't saved; choosing a language in Settings still saves it.
+  Apps that show MeditateIt inside their own page use this to match their
+  language.
+
 ### Changed
 
 - CI runs on GitHub-hosted runners again. No Blacksmith runner serves this
@@ -164,7 +174,8 @@ First public release, hosted on GitHub Pages.
 - System preset recipes with local persistence.
 - Home and live session screens wired to the audio engine and presets.
 
-[Unreleased]: https://github.com/marcfs31/MeditateIt/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/marcfs31/MeditateIt/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/marcfs31/MeditateIt/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/marcfs31/MeditateIt/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/marcfs31/MeditateIt/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/marcfs31/MeditateIt/compare/v1.0.0...v1.1.0
