@@ -1,0 +1,51 @@
+MeditateIt
+Copyright (c) 2026 Marc Fors. All rights reserved.
+
+This software, including its source code, audio engine, presets, sound
+designs, text, translations and visual design (together, "the Software"), is
+owned by Marc Fors.
+
+The source code is published publicly so that people can read it. Being able
+to see it does not make it free to reuse.
+
+WHAT YOU MAY DO
+
+1. View and read the source code on GitHub.
+2. Use the hosted app at https://marcfs31.github.io/MeditateIt/ (including
+   installing it as a web app) for your own personal use.
+3. Use the features GitHub provides for public repositories, such as viewing
+   and forking on GitHub, to the extent GitHub's Terms of Service grant them.
+   A fork made that way carries no further rights under this license.
+
+WHAT YOU MAY NOT DO WITHOUT PRIOR WRITTEN PERMISSION FROM MARC FORS
+
+1. Copy, modify, adapt, translate or create derivative works of the Software
+   or any part of it.
+2. Distribute, publish, sublicense, sell, rent or otherwise make the Software
+   or any part of it available to others, including hosting your own copy.
+3. Use the Software or any part of it in another product or service, whether
+   commercial or not.
+4. Remove or change this notice or any copyright notice in the Software.
+
+To ask for permission, contact Marc Fors through
+https://github.com/marcfs31.
+
+THIRD-PARTY COMPONENTS
+
+Third-party components keep their own licenses, which this notice does not
+change. These include the fonts in public/fonts (SIL Open Font License; see
+the OFL files and ATTRIBUTION.md there) and the npm packages listed in
+package.json.
+
+NO WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+MeditateIt is a sound tool for personal wellness and focus. It is not a
+medical device and is not intended to diagnose, treat, cure or prevent any
+condition.

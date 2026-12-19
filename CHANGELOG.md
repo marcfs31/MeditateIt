@@ -8,6 +8,12 @@ retroactively from the git history.
 
 ## [Unreleased]
 
+### Added
+
+- A license (`LICENSE`): MeditateIt is © 2026 Marc Fors, all rights reserved.
+  The source stays public to read and the app is free for personal use;
+  copying, changing or reusing the code needs written permission.
+
 ## [1.6.0] — 2026-12-19
 
 ### Added
