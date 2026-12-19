@@ -196,9 +196,94 @@ export const ca: Messages = {
     'canyon-wind': 'Vent de canyó',
     'tide-pool': 'Bassal de marea',
     'cedar-dusk': 'Cedre al capvespre',
+    'singing-bowls': 'Bols tibetans',
+    'tuning-fork': 'Diapasó',
+    'sound-bath': 'Bany de so',
+    'body-ease': 'Cos en calma',
+    'clear-mind': 'Ment clara',
+    'heart-balance': 'Equilibri del cor',
+    'forest-bowls': 'Bols del bosc',
+    'solfeggio-forks': 'Diapasons solfeggio',
+  },
+
+  healingMix: {
+    intentions: {
+      rest: 'Descans',
+      sleep: 'Son',
+      clarity: 'Claredat',
+      focus: 'Concentració',
+      balance: 'Equilibri',
+      calm: 'Calma',
+      grounding: 'Arrelament',
+      renewal: 'Renovació',
+      meditation: 'Meditació',
+      release: 'Deixar anar',
+    },
+    bowl: 'bol',
+    fork: 'diapasó',
+    name: (intention, pitch, instrument, tone) =>
+      `${intention}: ${instrument} de ${pitch} Hz + ${tone} Hz`,
+    strikeEvery: (instrument, s) =>
+      `${instrument.charAt(0).toLocaleUpperCase()}${instrument.slice(1)} cada ~${s} s`,
+    pulse: (hz) => `pols de ~${hz} Hz`,
+    binaural: (hz) => `binaural de ~${hz} Hz`,
   },
 
   systemSequences: {
+    'evening-release': {
+      name: 'Deixar anar al vespre',
+      summary: 'Deixar anar → descans → son, amb bols',
+      stages: {
+        'er-1': 'Deixar anar',
+        'er-2': 'Descans',
+        'er-3': 'Son',
+      },
+    },
+    'morning-renewal': {
+      name: 'Renovació matinal',
+      summary: 'Diapasons: renovació → claredat → concentració',
+      stages: {
+        'mr-1': 'Despertar',
+        'mr-2': 'Claredat',
+        'mr-3': 'Concentració',
+      },
+    },
+    'heart-opening': {
+      name: 'Obrir el cor',
+      summary: 'Calma → equilibri → equilibri del cor',
+      stages: {
+        'ho-1': 'Assentar-se',
+        'ho-2': 'Equilibri',
+        'ho-3': 'Cor',
+      },
+    },
+    'grounding-circle': {
+      name: 'Arrelament',
+      summary: 'Bols greus amb bosc i pluja',
+      stages: {
+        'gc-1': 'Arrel',
+        'gc-2': 'Terra',
+        'gc-3': 'Bosc',
+      },
+    },
+    'deep-meditation': {
+      name: 'Meditació profunda',
+      summary: 'Diapasó → bany de so → quietud',
+      stages: {
+        'dm-1': 'Arribar',
+        'dm-2': 'Bany de so',
+        'dm-3': 'Quietud',
+      },
+    },
+    'sleep-sound-bath': {
+      name: 'Bany de so per dormir',
+      summary: 'Bols → pols lent → llit nocturn',
+      stages: {
+        'ss-1': 'Bols',
+        'ss-2': 'Alentir',
+        'ss-3': 'Nit',
+      },
+    },
     'sound-healing-journey': {
       name: 'Viatge de sanació sonora',
       summary: 'Diapasó → bany de so → cos en calma',
@@ -343,14 +428,6 @@ export const ca: Messages = {
     exploreNote:
       'Prefereixes un recorregut guiat per etapes? Les seqüències són a la pantalla d’inici.',
     browseSequences: 'Veure seqüències',
-    'singing-bowls': 'Bols tibetans',
-    'tuning-fork': 'Diapasó',
-    'sound-bath': 'Bany de so',
-    'body-ease': 'Cos en calma',
-    'clear-mind': 'Ment clara',
-    'heart-balance': 'Equilibri del cor',
-    'forest-bowls': 'Bols del bosc',
-    'solfeggio-forks': 'Diapasons solfeggio',
     customName: 'Personalitzat',
     myPreset: 'El meu preajust',
     mineSuffix: (name) => `${name} (meu)`,

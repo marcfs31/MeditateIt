@@ -1,4 +1,5 @@
 import type { PresetCategoryId } from './categories.ts'
+import { HEALING_MIX_PRESETS } from './healingMixes.ts'
 import { cloneRecipe } from './recipe.ts'
 import type { Preset, SessionRecipe } from './types.ts'
 
@@ -1796,6 +1797,8 @@ export const SYSTEM_PRESETS: readonly Preset[] = Object.freeze([
   HEART_BALANCE,
   FOREST_BOWLS,
   SOLFEGGIO_FORKS,
+  // 92 generated sound healing mixes (src/presets/healingMixes.ts).
+  ...HEALING_MIX_PRESETS,
 ])
 
 const BY_ID = new Map(SYSTEM_PRESETS.map((p) => [p.id, p]))
@@ -1807,6 +1810,11 @@ export function listSystemPresets(): readonly Preset[] {
 export function getSystemPreset(id: string): Preset | undefined {
   const preset = BY_ID.get(id)
   return preset ? structuredClone(preset) : undefined
+}
+
+/** True for presets in the Sound healing category. */
+export function isHealingPreset(preset: Pick<Preset, 'categories'>): boolean {
+  return (preset.categories ?? []).includes('healing')
 }
 
 export function isSystemPresetId(id: string): boolean {

@@ -9,9 +9,9 @@ Not a medical device. Copy stays in listening / wellness language (softened labe
 ## Features
 
 - **Generative audio engine** — layered noise (white / pink / brown), tone (named Hz / Solfeggio ids), beat (binaural or isochronic), nature (rain / forest / shore / wind), bowls & forks (synthesized Himalayan singing bowl or tuning fork strikes at a chosen pitch and pace), per-layer EQ, fades, ~2s crossfade when switching while playing
-- **58 categorized system presets** — browse chips: focus, sleep, calm, sound healing, nature, beats, tones (clone any into a local user preset)
-- **Sound healing** — a category of presets that combine bowls, tuning forks, Solfeggio tones, beats and nature by listening intention (rest, clarity, balance, full sound bath), with a short in-app guide
-- **Sequences** — 4 multi-stage system paths (including a sound healing journey) with auto-advance + crossfade; pause freezes the stage timer; save a copy as your own (no stage editor yet)
+- **150 categorized system presets** — browse chips: focus, sleep, calm, sound healing, nature, beats, tones (clone any into a local user preset)
+- **Sound healing** — 100 presets (marked with a Sound healing badge) that combine bowls, tuning forks, Solfeggio tones, beats and nature by listening intention (rest, sleep, clarity, focus, balance, calm, grounding, renewal, meditation, release), with a short in-app guide. 92 of them are generated from per-intention palettes in `src/presets/healingMixes.ts`
+- **Sequences** — 10 multi-stage system paths (7 of them sound healing journeys) with auto-advance + crossfade; pause freezes the stage timer; save a copy as your own (no stage editor yet)
 - **Themes** — light, dark, dusk, mist, forest, or follow system (`prefers-color-scheme`); theme-color updates with the chrome
 - **5 locales** — English, Español, Català, Français, Português (endonym picker in the header)
 - **Header chrome** — language flag, theme control, and settings gear on every route

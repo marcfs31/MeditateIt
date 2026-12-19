@@ -197,9 +197,94 @@ export const en = {
     'canyon-wind': 'Canyon wind',
     'tide-pool': 'Tide pool',
     'cedar-dusk': 'Cedar dusk',
+    'singing-bowls': 'Singing bowls',
+    'tuning-fork': 'Tuning fork',
+    'sound-bath': 'Sound bath',
+    'body-ease': 'Body ease',
+    'clear-mind': 'Clear mind',
+    'heart-balance': 'Heart balance',
+    'forest-bowls': 'Forest bowls',
+    'solfeggio-forks': 'Solfeggio forks',
   } as Record<string, string>,
 
+  healingMix: {
+    intentions: {
+      rest: 'Rest',
+      sleep: 'Sleep',
+      clarity: 'Clarity',
+      focus: 'Focus',
+      balance: 'Balance',
+      calm: 'Calm',
+      grounding: 'Grounding',
+      renewal: 'Renewal',
+      meditation: 'Meditation',
+      release: 'Release',
+    },
+    bowl: 'bowl',
+    fork: 'fork',
+    name: (intention: string, pitch: string, instrument: string, tone: string) =>
+      `${intention}: ${pitch} Hz ${instrument} + ${tone} Hz`,
+    strikeEvery: (instrument: string, s: number) =>
+      `${instrument.charAt(0).toLocaleUpperCase()}${instrument.slice(1)} every ~${s} s`,
+    pulse: (hz: string) => `~${hz} Hz pulse`,
+    binaural: (hz: string) => `~${hz} Hz binaural`,
+  },
+
   systemSequences: {
+    'evening-release': {
+      name: 'Evening release',
+      summary: 'Release → rest → sleep, with bowls',
+      stages: {
+        'er-1': 'Let go',
+        'er-2': 'Rest',
+        'er-3': 'Sleep',
+      },
+    },
+    'morning-renewal': {
+      name: 'Morning renewal',
+      summary: 'Tuning forks: renewal → clarity → focus',
+      stages: {
+        'mr-1': 'Wake',
+        'mr-2': 'Clear',
+        'mr-3': 'Focus',
+      },
+    },
+    'heart-opening': {
+      name: 'Heart opening',
+      summary: 'Calm → balance → heart balance',
+      stages: {
+        'ho-1': 'Settle',
+        'ho-2': 'Balance',
+        'ho-3': 'Heart',
+      },
+    },
+    'grounding-circle': {
+      name: 'Grounding',
+      summary: 'Low bowls with forest and rain',
+      stages: {
+        'gc-1': 'Root',
+        'gc-2': 'Earth',
+        'gc-3': 'Forest',
+      },
+    },
+    'deep-meditation': {
+      name: 'Deep meditation',
+      summary: 'Fork → sound bath → stillness',
+      stages: {
+        'dm-1': 'Arrive',
+        'dm-2': 'Sound bath',
+        'dm-3': 'Stillness',
+      },
+    },
+    'sleep-sound-bath': {
+      name: 'Sleep sound bath',
+      summary: 'Bowls → slow beat → night bed',
+      stages: {
+        'ss-1': 'Bowls',
+        'ss-2': 'Slow down',
+        'ss-3': 'Night',
+      },
+    },
     'sound-healing-journey': {
       name: 'Sound healing journey',
       summary: 'Tuning fork → sound bath → body ease',
@@ -356,14 +441,6 @@ export const en = {
     exploreNote:
       'Prefer a guided multi-stage path? Sequences are on the home screen.',
     browseSequences: 'Browse sequences',
-    'singing-bowls': 'Singing bowls',
-    'tuning-fork': 'Tuning fork',
-    'sound-bath': 'Sound bath',
-    'body-ease': 'Body ease',
-    'clear-mind': 'Clear mind',
-    'heart-balance': 'Heart balance',
-    'forest-bowls': 'Forest bowls',
-    'solfeggio-forks': 'Solfeggio forks',
     customName: 'Custom',
     myPreset: 'My preset',
     mineSuffix: (name: string) => `${name} (mine)`,

@@ -79,7 +79,7 @@ for (const cat of PRESET_CATEGORY_IDS) {
 
 // Sound healing: every preset in the category actually rings a bowl or fork.
 const healing = presets.filter((p) => p.categories?.includes('healing'))
-assert.ok(healing.length >= 6, `expected ≥6 healing presets, got ${healing.length}`)
+assert.equal(healing.length, 100, `expected 100 healing presets, got ${healing.length}`)
 for (const preset of healing) {
   const r = preset.recipe.resonance
   assert.ok(r?.enabled, `${preset.id} (healing) needs the resonance layer on`)

@@ -46,7 +46,17 @@ export {
 } from './recipe.ts'
 
 export {
+  englishHealingMixName,
+  getHealingMixSpec,
+  HEALING_INTENTIONS,
+  HEALING_MIX_PRESETS,
+  HEALING_MIX_SPECS,
+} from './healingMixes.ts'
+export type { HealingIntention, HealingMixSpec } from './healingMixes.ts'
+
+export {
   cloneAsUserPreset,
+  isHealingPreset,
   getSystemPreset,
   isSystemPresetId,
   listSystemPresets,

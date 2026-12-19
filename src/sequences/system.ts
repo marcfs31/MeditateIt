@@ -134,11 +134,84 @@ const SOUND_HEALING_JOURNEY: Sequence = systemSequence(
   ],
 )
 
+/* More sound healing journeys, built from the healing mixes. */
+const EVENING_RELEASE: Sequence = systemSequence(
+  'evening-release',
+  'Evening release',
+  'Release → rest → sleep, with bowls',
+  [
+    stage('er-1', 'Let go', 10 * 60, { presetId: 'heal-release-1' }),
+    stage('er-2', 'Rest', 15 * 60, { presetId: 'heal-rest-2' }),
+    stage('er-3', 'Sleep', 20 * 60, { presetId: 'heal-sleep-1' }),
+  ],
+)
+
+const MORNING_RENEWAL: Sequence = systemSequence(
+  'morning-renewal',
+  'Morning renewal',
+  'Tuning forks: renewal → clarity → focus',
+  [
+    stage('mr-1', 'Wake', 5 * 60, { presetId: 'heal-renewal-1' }),
+    stage('mr-2', 'Clear', 10 * 60, { presetId: 'heal-clarity-2' }),
+    stage('mr-3', 'Focus', 15 * 60, { presetId: 'heal-focus-1' }),
+  ],
+)
+
+const HEART_OPENING: Sequence = systemSequence(
+  'heart-opening',
+  'Heart opening',
+  'Calm → balance → heart balance',
+  [
+    stage('ho-1', 'Settle', 10 * 60, { presetId: 'heal-calm-1' }),
+    stage('ho-2', 'Balance', 15 * 60, { presetId: 'heal-balance-2' }),
+    stage('ho-3', 'Heart', 10 * 60, { presetId: 'heart-balance' }),
+  ],
+)
+
+const GROUNDING_CIRCLE: Sequence = systemSequence(
+  'grounding-circle',
+  'Grounding',
+  'Low bowls with forest and rain',
+  [
+    stage('gc-1', 'Root', 10 * 60, { presetId: 'heal-grounding-1' }),
+    stage('gc-2', 'Earth', 10 * 60, { presetId: 'heal-grounding-5' }),
+    stage('gc-3', 'Forest', 10 * 60, { presetId: 'forest-bowls' }),
+  ],
+)
+
+const DEEP_MEDITATION: Sequence = systemSequence(
+  'deep-meditation',
+  'Deep meditation',
+  'Fork → sound bath → stillness',
+  [
+    stage('dm-1', 'Arrive', 5 * 60, { presetId: 'tuning-fork' }),
+    stage('dm-2', 'Sound bath', 20 * 60, { presetId: 'sound-bath' }),
+    stage('dm-3', 'Stillness', 20 * 60, { presetId: 'heal-meditation-4' }),
+  ],
+)
+
+const SLEEP_SOUND_BATH: Sequence = systemSequence(
+  'sleep-sound-bath',
+  'Sleep sound bath',
+  'Bowls → slow beat → night bed',
+  [
+    stage('ss-1', 'Bowls', 10 * 60, { presetId: 'singing-bowls' }),
+    stage('ss-2', 'Slow down', 20 * 60, { presetId: 'heal-sleep-3' }),
+    stage('ss-3', 'Night', 25 * 60, { presetId: 'heal-sleep-7' }),
+  ],
+)
+
 export const SYSTEM_SEQUENCES: readonly Sequence[] = Object.freeze([
   WIND_DOWN,
   FOCUS_BLOCK,
   DEEP_SLEEP_RAMP,
   SOUND_HEALING_JOURNEY,
+  EVENING_RELEASE,
+  MORNING_RENEWAL,
+  HEART_OPENING,
+  GROUNDING_CIRCLE,
+  DEEP_MEDITATION,
+  SLEEP_SOUND_BATH,
 ])
 
 const BY_ID = new Map(SYSTEM_SEQUENCES.map((s) => [s.id, s]))

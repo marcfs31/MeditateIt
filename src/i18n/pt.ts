@@ -196,9 +196,94 @@ export const pt: Messages = {
     'canyon-wind': 'Vento de desfiladeiro',
     'tide-pool': 'Poça de maré',
     'cedar-dusk': 'Cedro ao crepúsculo',
+    'singing-bowls': 'Taças tibetanas',
+    'tuning-fork': 'Diapasão',
+    'sound-bath': 'Banho de som',
+    'body-ease': 'Corpo em calma',
+    'clear-mind': 'Mente clara',
+    'heart-balance': 'Equilíbrio do coração',
+    'forest-bowls': 'Taças da floresta',
+    'solfeggio-forks': 'Diapasões solfeggio',
+  },
+
+  healingMix: {
+    intentions: {
+      rest: 'Descanso',
+      sleep: 'Sono',
+      clarity: 'Clareza',
+      focus: 'Foco',
+      balance: 'Equilíbrio',
+      calm: 'Calma',
+      grounding: 'Enraizamento',
+      renewal: 'Renovação',
+      meditation: 'Meditação',
+      release: 'Libertar',
+    },
+    bowl: 'taça',
+    fork: 'diapasão',
+    name: (intention, pitch, instrument, tone) =>
+      `${intention}: ${instrument} de ${pitch} Hz + ${tone} Hz`,
+    strikeEvery: (instrument, s) =>
+      `${instrument.charAt(0).toLocaleUpperCase()}${instrument.slice(1)} a cada ~${s} s`,
+    pulse: (hz) => `pulso de ~${hz} Hz`,
+    binaural: (hz) => `binaural de ~${hz} Hz`,
   },
 
   systemSequences: {
+    'evening-release': {
+      name: 'Libertar ao anoitecer',
+      summary: 'Libertar → descanso → sono, com taças',
+      stages: {
+        'er-1': 'Libertar',
+        'er-2': 'Descanso',
+        'er-3': 'Sono',
+      },
+    },
+    'morning-renewal': {
+      name: 'Renovação matinal',
+      summary: 'Diapasões: renovação → clareza → foco',
+      stages: {
+        'mr-1': 'Despertar',
+        'mr-2': 'Clareza',
+        'mr-3': 'Foco',
+      },
+    },
+    'heart-opening': {
+      name: 'Abrir o coração',
+      summary: 'Calma → equilíbrio → equilíbrio do coração',
+      stages: {
+        'ho-1': 'Assentar',
+        'ho-2': 'Equilíbrio',
+        'ho-3': 'Coração',
+      },
+    },
+    'grounding-circle': {
+      name: 'Enraizamento',
+      summary: 'Taças graves com floresta e chuva',
+      stages: {
+        'gc-1': 'Raiz',
+        'gc-2': 'Terra',
+        'gc-3': 'Floresta',
+      },
+    },
+    'deep-meditation': {
+      name: 'Meditação profunda',
+      summary: 'Diapasão → banho de som → quietude',
+      stages: {
+        'dm-1': 'Chegar',
+        'dm-2': 'Banho de som',
+        'dm-3': 'Quietude',
+      },
+    },
+    'sleep-sound-bath': {
+      name: 'Banho de som para dormir',
+      summary: 'Taças → pulso lento → cama noturna',
+      stages: {
+        'ss-1': 'Taças',
+        'ss-2': 'Abrandar',
+        'ss-3': 'Noite',
+      },
+    },
     'sound-healing-journey': {
       name: 'Jornada de cura sonora',
       summary: 'Diapasão → banho de som → corpo em calma',
@@ -343,14 +428,6 @@ export const pt: Messages = {
     exploreNote:
       'Preferes um percurso guiado por etapas? As sequências estão no ecrã inicial.',
     browseSequences: 'Ver sequências',
-    'singing-bowls': 'Taças tibetanas',
-    'tuning-fork': 'Diapasão',
-    'sound-bath': 'Banho de som',
-    'body-ease': 'Corpo em calma',
-    'clear-mind': 'Mente clara',
-    'heart-balance': 'Equilíbrio do coração',
-    'forest-bowls': 'Taças da floresta',
-    'solfeggio-forks': 'Diapasões solfeggio',
     customName: 'Personalizado',
     myPreset: 'A minha predefinição',
     mineSuffix: (name) => `${name} (meu)`,

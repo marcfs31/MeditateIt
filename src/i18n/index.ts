@@ -16,6 +16,7 @@ import {
   matchLocale,
 } from './locales.ts'
 import { pt } from './pt.ts'
+import { getHealingMixSpec, type HealingMixSpec } from '../presets/healingMixes.ts'
 
 export { en, ca, es, fr, pt }
 export type { EnMessages, Messages }
@@ -177,9 +178,52 @@ export function bootstrapLocale(search: string = currentSearch()): LocaleCode {
   return applyLocalePreference(fromUrl ?? readStoredLocalePreference())
 }
 
-/** System preset display name via catalog (falls back to stored EN name). */
+function formatHz(hz: number): string {
+  return hz.toLocaleString(activeLocale)
+}
+
+function healingMixName(spec: HealingMixSpec): string {
+  const m = getMessages().healingMix
+  return m.name(
+    m.intentions[spec.intention],
+    formatHz(spec.pitchHz),
+    spec.instrument === 'fork' ? m.fork : m.bowl,
+    formatHz(spec.toneHz),
+  )
+}
+
+function healingMixBlurb(spec: HealingMixSpec): string {
+  const messages = getMessages()
+  const m = messages.healingMix
+  const parts = [
+    m.strikeEvery(spec.instrument === 'fork' ? m.fork : m.bowl, spec.intervalSec),
+  ]
+  if (spec.beatMode === 'binaural') parts.push(m.binaural(formatHz(spec.beatHz)))
+  else if (spec.beatMode === 'isochronic') parts.push(m.pulse(formatHz(spec.beatHz)))
+  if (spec.nature === 'rain') parts.push(messages.controls.natureRain)
+  else if (spec.nature === 'shore') parts.push(messages.controls.natureShore)
+  else if (spec.nature === 'wind') parts.push(messages.controls.natureWind)
+  else if (spec.nature === 'forest') parts.push(messages.controls.natureForest)
+  return parts.join(' · ')
+}
+
+/**
+ * System preset display name via catalog. Generated sound healing mixes are
+ * named from their parts; anything else falls back to the stored EN name.
+ */
 export function systemPresetLabel(id: string, fallback: string): string {
-  return getMessages().systemPresets[id] ?? fallback
+  const named = getMessages().systemPresets[id]
+  if (named) return named
+  const spec = getHealingMixSpec(id)
+  return spec ? healingMixName(spec) : fallback
+}
+
+/** System preset one-line description (catalog, or built for healing mixes). */
+export function systemPresetBlurb(id: string): string | undefined {
+  const blurb = getMessages().blurbs[id]
+  if (blurb) return blurb
+  const spec = getHealingMixSpec(id)
+  return spec ? healingMixBlurb(spec) : undefined
 }
 
 /** System sequence name/summary via catalog. */
