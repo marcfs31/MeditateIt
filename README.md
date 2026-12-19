@@ -15,7 +15,7 @@ Not a medical device. Copy stays in listening / wellness language (softened labe
 - **Themes** — light, dark, dusk, mist, forest, or follow system (`prefers-color-scheme`); theme-color updates with the chrome
 - **5 locales** — English, Español, Català, Français, Português (endonym picker in the header)
 - **Header chrome** — language flag, theme control, and settings gear on every route
-- **PWA / install** — `vite-plugin-pwa` (prompted update + discreet install affordance), offline app shell, self-hosted OFL fonts, AudioWorklet noise processor precached
+- **PWA / install** — `vite-plugin-pwa` (self-updating: checks for a new release hourly and on return, applies it when audio is quiet; discreet install affordance), offline app shell, self-hosted OFL fonts, AudioWorklet noise processor precached
 - **Local-only data** — prefs, user presets, sequences, and session history in `localStorage`; JSON backup export/import (merge or replace); retention + erase-all
 - **Privacy / terms stubs** — wellness disclaimer footer; no accounts, no trackers, CSP that stays checkable
 - **GitHub Pages** — public site at `marcfs31.github.io/MeditateIt`. The Pages workflow lints, tests, and builds on `ubuntu-latest`, then deploys. Project path is `/MeditateIt/` (`PAGES_BASE`)

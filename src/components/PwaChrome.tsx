@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { isAudioPlaybackActive } from '../pwa/audioPlaybackGate'
+import { startUpdateChecks } from '../pwa/updateCheck'
 
 /** Quiet settle after audio stops / route change before claiming the waiting SW. */
 const QUIET_MS = 900
@@ -15,6 +16,7 @@ const BUSY_POLL_MS = 1500
  * - Apply automatically after idle / navigation / a short quiet window.
  * - Never interrupt active audio — keep deferring until pause/stop settles.
  * - No reload nag modal; activation happens when safe.
+ * - startUpdateChecks keeps an installed app that stays open looking for releases.
  */
 export default function PwaChrome() {
   const { pathname } = useLocation()
@@ -26,6 +28,9 @@ export default function PwaChrome() {
     updateServiceWorker,
   } = useRegisterSW({
     immediate: true,
+    onRegisteredSW(_swUrl, registration) {
+      if (registration) startUpdateChecks(registration)
+    },
   })
 
   useEffect(() => {

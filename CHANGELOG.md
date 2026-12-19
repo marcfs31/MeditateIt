@@ -8,6 +8,16 @@ retroactively from the git history.
 
 ## [Unreleased]
 
+## [1.7.0] — 2026-12-19
+
+### Added
+
+- **Installed apps update themselves.** An installed MeditateIt now looks for a
+  new release every hour while it stays open, and again whenever you come back
+  to it or your connection returns. The new version is applied quietly once
+  nothing is playing, so a session is never cut off. Before, an app left open
+  or resumed from the background could keep running an old release.
+
 ## [1.6.0] — 2026-12-19
 
 ### Added
@@ -225,7 +235,8 @@ First public release, hosted on GitHub Pages.
 - System preset recipes with local persistence.
 - Home and live session screens wired to the audio engine and presets.
 
-[Unreleased]: https://github.com/marcfs31/MeditateIt/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/marcfs31/MeditateIt/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/marcfs31/MeditateIt/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/marcfs31/MeditateIt/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/marcfs31/MeditateIt/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/marcfs31/MeditateIt/compare/v1.3.0...v1.4.0
