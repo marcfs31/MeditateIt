@@ -61,6 +61,17 @@ export const ca: Messages = {
       s > 0 ? `${m}m ${s}s` : `${m}m`,
     historyHours: (h: number, m: number) =>
       m > 0 ? `${h}h ${m}m` : `${h}h`,
+    healing: {
+      title: 'Sobre la sanació sonora',
+      lede: 'La sanació sonora fa servir sons ressonants per ajudar-te a alentir i assentar-te. MeditateIt sintetitza cadascun en directe perquè els puguis combinar lliurement:',
+      bowls: 'Bols tibetans — cops profunds amb un brunzit lent i ondulant. Són a la capa Bols i diapasons.',
+      binaural: 'Polsos binaurals — un to lleugerament diferent a cada orella (calen auriculars). Els polsos isocrònics funcionen amb altaveus.',
+      forks: 'Diapasons — un sol to, clar i precís, que ressona molta estona.',
+      solfeggio: 'Freqüències solfeggio — els tons amb nom de 174 a 963 Hz a la capa To.',
+      nature: 'Sons de la natura — pluja, vora del mar, vent i bosc.',
+      intention: 'Tria segons la teva intenció: Cos en calma per descansar, Ment clara per a la claredat mental, Equilibri del cor per a l’equilibri emocional, o Bany de so per a tot alhora. Busca un espai tranquil, mantén el volum baix i torna-hi amb regularitat.',
+      disclaimer: 'Només per a la relaxació i l’escolta. Aquests sons no són un tractament mèdic.',
+    },
   },
 
   categories: {
@@ -70,6 +81,7 @@ export const ca: Messages = {
     nature: 'Natura',
     beats: 'Polsos',
     tones: 'Tons',
+    healing: 'Sanació sonora',
   },
 
   blurbs: {
@@ -123,6 +135,14 @@ export const ca: Messages = {
     'canyon-wind': 'Espai obert dominat pel vent',
     'tide-pool': 'Ribera amb to 285 Hz dispers',
     'cedar-dusk': 'Bosc de capvespre amb marró suau',
+    'singing-bowls': 'Cops lents de bol sobre un fons marró greu',
+    'tuning-fork': 'Diapasó net de 128 Hz sobre un rosa suau',
+    'sound-bath': 'Bols, 528 Hz, pols de ~6 Hz i vora del mar alhora',
+    'body-ease': 'Descans: bol greu, 174 Hz, pols lent i pluja',
+    'clear-mind': 'Claredat: diapasó de 256 Hz, 741 Hz, pols de ~10 Hz, bosc',
+    'heart-balance': 'Equilibri: bol de 256 Hz, 639 Hz, pols de ~7 Hz, vent',
+    'forest-bowls': 'Cops espaiats de bol de 432 Hz en un bosc',
+    'solfeggio-forks': 'Diapasó de 528 Hz sobre un to a joc',
   },
 
   systemPresets: {
@@ -179,6 +199,15 @@ export const ca: Messages = {
   },
 
   systemSequences: {
+    'sound-healing-journey': {
+      name: 'Viatge de sanació sonora',
+      summary: 'Diapasó → bany de so → cos en calma',
+      stages: {
+        'sh-1': 'Arribada amb diapasó',
+        'sh-2': 'Bany de so',
+        'sh-3': 'Cos en calma',
+      },
+    },
     'wind-down': {
       name: 'Abaixada de ritme',
       summary: 'Calma suau → llit rosa → son',
@@ -314,6 +343,14 @@ export const ca: Messages = {
     exploreNote:
       'Prefereixes un recorregut guiat per etapes? Les seqüències són a la pantalla d’inici.',
     browseSequences: 'Veure seqüències',
+    'singing-bowls': 'Bols tibetans',
+    'tuning-fork': 'Diapasó',
+    'sound-bath': 'Bany de so',
+    'body-ease': 'Cos en calma',
+    'clear-mind': 'Ment clara',
+    'heart-balance': 'Equilibri del cor',
+    'forest-bowls': 'Bols del bosc',
+    'solfeggio-forks': 'Diapasons solfeggio',
     customName: 'Personalitzat',
     myPreset: 'El meu preajust',
     mineSuffix: (name) => `${name} (meu)`,
@@ -373,6 +410,14 @@ export const ca: Messages = {
     natureShore: 'riba',
     natureWind: 'vent',
     natureForest: 'bosc',
+    resonance: 'Bols i diapasons',
+    resonanceInstrument: 'Instrument',
+    resonanceBowl: 'bol tibetà',
+    resonanceFork: 'diapasó',
+    resonancePitch: 'To (Hz)',
+    resonanceInterval: (s) => `Cop cada ~${s} s`,
+    resonanceIntervalAria: 'Temps entre cops',
+    resonanceNote: 'Cops sintetitzats que ressonen i s’esvaeixen — per a l’escolta i la relaxació, no un tractament.',
   },
 
   sequence: {

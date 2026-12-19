@@ -7,6 +7,10 @@ import {
   NATURE_SOUNDS,
   NEUTRAL_LAYER_EQ,
   recipeLayerEq,
+  recipeResonance,
+  recipeResonanceGain,
+  RESONANCE_INSTRUMENTS,
+  RESONANCE_PITCHES,
   SOLFEGGIO_FREQUENCIES,
   type LayerEqParams,
 } from './bridges'
@@ -59,12 +63,21 @@ function natureLabel(
   return messages.controls.natureForest
 }
 
+function resonanceInstrumentLabel(
+  id: (typeof RESONANCE_INSTRUMENTS)[number],
+  messages: Messages,
+): string {
+  return id === 'fork'
+    ? messages.controls.resonanceFork
+    : messages.controls.resonanceBowl
+}
+
 interface SessionControlsProps {
   session: SessionController
 }
 
 export function SessionControls({ session }: SessionControlsProps) {
-  const { messages } = useI18n()
+  const { messages, locale } = useI18n()
   const {
     ready,
     preset,
@@ -100,6 +113,9 @@ export function SessionControls({ session }: SessionControlsProps) {
     setBeatHz,
     setNatureSound,
     setNatureBrightness,
+    setResonanceInstrument,
+    setResonancePitch,
+    setResonanceInterval,
     setLayerEqBand,
     resetLayerEq,
     acknowledgeHeadphones,
@@ -121,6 +137,9 @@ export function SessionControls({ session }: SessionControlsProps) {
   }
 
   const activeSolfeggio = recipe.tone.frequencyHz
+  const resonance = recipeResonance(recipe)
+  const formatHz = (hz: number) =>
+    messages.controls.hz(hz.toLocaleString(locale))
   const timerText = formatTime(
     remainingSec,
     openEnded,
@@ -523,6 +542,82 @@ export function SessionControls({ session }: SessionControlsProps) {
               eq={recipeLayerEq(recipe.nature.eq)}
               onBand={(band, db) => setLayerEqBand('nature', band, db)}
               onReset={() => resetLayerEq('nature')}
+            />
+          </LayerRow>
+
+          <LayerRow
+            name={messages.controls.resonance}
+            volumeAria={messages.controls.volumeAria(
+              messages.controls.resonance,
+            )}
+            enabled={resonance.enabled}
+            gain={recipeResonanceGain(recipe)}
+            onToggle={() => toggleLayer('resonance')}
+            onGain={(v) => setLayerGain('resonance', v)}
+          >
+            <div
+              className="chip-row"
+              role="radiogroup"
+              aria-label={messages.controls.resonanceInstrument}
+            >
+              {RESONANCE_INSTRUMENTS.map((id) => {
+                const selected = resonance.instrument === id
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    className={`chip${selected ? ' is-selected' : ''}`}
+                    onClick={() => setResonanceInstrument(id)}
+                  >
+                    {resonanceInstrumentLabel(id, messages)}
+                  </button>
+                )
+              })}
+            </div>
+            <div
+              className="chip-row tone-hz-row"
+              role="radiogroup"
+              aria-label={messages.controls.resonancePitch}
+            >
+              {RESONANCE_PITCHES.map((hz) => {
+                const selected = Math.abs(resonance.pitchHz - hz) < 0.05
+                return (
+                  <button
+                    key={hz}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    className={`chip${selected ? ' is-selected' : ''}`}
+                    onClick={() => setResonancePitch(hz)}
+                  >
+                    {formatHz(hz)}
+                  </button>
+                )
+              })}
+            </div>
+            <label className="beat-rate">
+              {messages.controls.resonanceInterval(resonance.intervalSec)}
+              <input
+                type="range"
+                min={5}
+                max={60}
+                step={1}
+                value={resonance.intervalSec}
+                onChange={(e) => setResonanceInterval(Number(e.target.value))}
+                aria-label={messages.controls.resonanceIntervalAria}
+              />
+            </label>
+            <p className="layer-note">{messages.controls.resonanceNote}</p>
+            <LayerEqControls
+              layer="resonance"
+              layerName={messages.controls.resonance}
+              messages={messages}
+              bands={eqBands}
+              eq={recipeLayerEq(resonance.eq)}
+              onBand={(band, db) => setLayerEqBand('resonance', band, db)}
+              onReset={() => resetLayerEq('resonance')}
             />
           </LayerRow>
         </div>

@@ -10,17 +10,22 @@ import {
   NATURE_SOUNDS,
   NEUTRAL_LAYER_EQ,
   normalizeLayerEq,
+  RESONANCE_INSTRUMENTS,
+  RESONANCE_PITCHES,
   SOLFEGGIO_FREQUENCIES,
   type AudioEngineStatus,
   type EngineParams,
   type EngineParamsPatch,
   type NatureSoundId,
+  type ResonanceInstrument,
 } from '../../audio'
 import { getMessages } from '../../i18n'
 import {
   cloneRecipe,
   createBlankRecipe,
   listSystemPresets,
+  recipeResonance,
+  recipeResonanceGain,
   type BeatMode,
   type LayerEqParams,
   type NoiseKind,
@@ -55,6 +60,10 @@ export {
   NATURE_SOUNDS,
   NEUTRAL_LAYER_EQ,
   normalizeLayerEq,
+  recipeResonance,
+  recipeResonanceGain,
+  RESONANCE_INSTRUMENTS,
+  RESONANCE_PITCHES,
   SOLFEGGIO_FREQUENCIES,
 }
 export type {
@@ -63,6 +72,7 @@ export type {
   NatureSoundId,
   NoiseKind,
   Preset,
+  ResonanceInstrument,
   Sequence,
   SequenceStage,
   SessionRecipe,
@@ -98,6 +108,7 @@ export function recipeToEngineParams(
     tone: { ...DEFAULT_ENGINE_PARAMS.tone, ...patch.tone },
     beat: { ...DEFAULT_ENGINE_PARAMS.beat, ...patch.beat },
     nature: { ...DEFAULT_ENGINE_PARAMS.nature, ...patch.nature },
+    resonance: { ...DEFAULT_ENGINE_PARAMS.resonance, ...patch.resonance },
   }
 }
 
@@ -105,6 +116,7 @@ function recipeToPatch(
   recipe: SessionRecipe,
   masterVolume: number,
 ): EngineParamsPatch {
+  const resonance = recipeResonance(recipe)
   return {
     masterGain: masterVolume,
     fadeInSec: recipe.fadeInSec,
@@ -140,6 +152,14 @@ function recipeToPatch(
       gain: recipe.gains.nature,
       brightness: recipe.nature.brightness ?? 0.5,
       eq: normalizeLayerEq(recipe.nature.eq),
+    },
+    resonance: {
+      enabled: resonance.enabled,
+      instrument: resonance.instrument,
+      pitchHz: resonance.pitchHz,
+      intervalSec: resonance.intervalSec,
+      gain: recipeResonanceGain(recipe),
+      eq: normalizeLayerEq(resonance.eq),
     },
   }
 }

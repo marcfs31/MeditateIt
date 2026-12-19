@@ -122,10 +122,23 @@ const DEEP_SLEEP_RAMP: Sequence = systemSequence(
   ],
 )
 
+/** Tuning fork arrival → full sound bath → bowls & rain for rest. */
+const SOUND_HEALING_JOURNEY: Sequence = systemSequence(
+  'sound-healing-journey',
+  'Sound healing journey',
+  'Tuning fork → sound bath → body ease',
+  [
+    stage('sh-1', 'Fork arrival', 5 * 60, { presetId: 'tuning-fork' }),
+    stage('sh-2', 'Sound bath', 15 * 60, { presetId: 'sound-bath' }),
+    stage('sh-3', 'Body ease', 15 * 60, { presetId: 'body-ease' }),
+  ],
+)
+
 export const SYSTEM_SEQUENCES: readonly Sequence[] = Object.freeze([
   WIND_DOWN,
   FOCUS_BLOCK,
   DEEP_SLEEP_RAMP,
+  SOUND_HEALING_JOURNEY,
 ])
 
 const BY_ID = new Map(SYSTEM_SEQUENCES.map((s) => [s.id, s]))

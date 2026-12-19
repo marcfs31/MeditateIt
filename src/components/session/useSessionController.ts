@@ -24,6 +24,8 @@ import {
   persistMasterVolume,
   persistUserPreset,
   recipeLayerEq,
+  recipeResonance,
+  recipeResonanceGain,
   recordFinishedSession,
   rememberLastPreset,
   resolveSessionPreset,
@@ -31,11 +33,13 @@ import {
   type LayerEqParams,
   type NatureSoundId,
   type NoiseKind,
+  type ResonanceInstrument,
   type SessionAudioEngine,
 } from './bridges'
 import type { SolfeggioHz } from '../../audio'
 
-export type EqLayerId = 'noise' | 'tone' | 'beat' | 'nature'
+export type LayerId = 'noise' | 'tone' | 'beat' | 'nature' | 'resonance'
+export type EqLayerId = LayerId
 export type EqBandId = keyof LayerEqParams
 
 export interface SessionController {
@@ -68,7 +72,7 @@ export interface SessionController {
   setFadeOut: (sec: number) => void
   setOpenEnded: (open: boolean) => void
   setDurationMinutes: (minutes: number) => void
-  toggleLayer: (layer: 'noise' | 'tone' | 'beat' | 'nature') => void
+  toggleLayer: (layer: LayerId) => void
   setNoiseKind: (kind: NoiseKind) => void
   setLayerGain: (layer: keyof SessionRecipe['gains'], value: number) => void
   setSolfeggio: (hz: SolfeggioHz) => void
@@ -76,6 +80,9 @@ export interface SessionController {
   setBeatHz: (hz: number) => void
   setNatureSound: (soundId: NatureSoundId) => void
   setNatureBrightness: (brightness: number) => void
+  setResonanceInstrument: (instrument: ResonanceInstrument) => void
+  setResonancePitch: (pitchHz: number) => void
+  setResonanceInterval: (intervalSec: number) => void
   setLayerEqBand: (layer: EqLayerId, band: EqBandId, valueDb: number) => void
   resetLayerEq: (layer: EqLayerId) => void
   acknowledgeHeadphones: () => void
@@ -512,8 +519,21 @@ export function useSessionController(
   )
 
   const toggleLayer = useCallback(
-    (layer: 'noise' | 'tone' | 'beat' | 'nature') => {
+    (layer: LayerId) => {
       updateRecipe((r) => {
+        if (layer === 'resonance') {
+          const current = recipeResonance(r)
+          const enabling = !current.enabled
+          const gain = recipeResonanceGain(r)
+          return {
+            ...r,
+            resonance: { ...current, enabled: enabling },
+            gains: {
+              ...r.gains,
+              resonance: enabling && gain <= 0 ? 0.22 : gain,
+            },
+          }
+        }
         if (layer === 'beat') {
           const enabling = !r.beat.enabled
           return {
@@ -653,14 +673,51 @@ export function useSessionController(
     [updateRecipe],
   )
 
+  const updateResonance = useCallback(
+    (
+      patch: Partial<ReturnType<typeof recipeResonance>>,
+    ) => {
+      updateRecipe((r) => {
+        const gain = recipeResonanceGain(r)
+        return {
+          ...r,
+          resonance: { ...recipeResonance(r), ...patch, enabled: true },
+          gains: { ...r.gains, resonance: gain <= 0 ? 0.22 : gain },
+        }
+      })
+    },
+    [updateRecipe],
+  )
+
+  const setResonanceInstrument = useCallback(
+    (instrument: ResonanceInstrument) => updateResonance({ instrument }),
+    [updateResonance],
+  )
+
+  const setResonancePitch = useCallback(
+    (pitchHz: number) =>
+      updateResonance({ pitchHz: Math.min(1000, Math.max(60, pitchHz)) }),
+    [updateResonance],
+  )
+
+  const setResonanceInterval = useCallback(
+    (intervalSec: number) =>
+      updateResonance({
+        intervalSec: Math.min(60, Math.max(5, Math.round(intervalSec))),
+      }),
+    [updateResonance],
+  )
+
   const setLayerEqBand = useCallback(
     (layer: EqLayerId, band: EqBandId, valueDb: number) => {
       updateRecipe((r) => {
-        const current = recipeLayerEq(r[layer].eq)
+        const section =
+          layer === 'resonance' ? recipeResonance(r) : r[layer]
+        const current = recipeLayerEq(section.eq)
         return {
           ...r,
           [layer]: {
-            ...r[layer],
+            ...section,
             eq: recipeLayerEq({ ...current, [band]: valueDb }),
           },
         }
@@ -674,7 +731,7 @@ export function useSessionController(
       updateRecipe((r) => ({
         ...r,
         [layer]: {
-          ...r[layer],
+          ...(layer === 'resonance' ? recipeResonance(r) : r[layer]),
           eq: recipeLayerEq(undefined),
         },
       }))
@@ -824,6 +881,9 @@ export function useSessionController(
     setBeatHz,
     setNatureSound,
     setNatureBrightness,
+    setResonanceInstrument,
+    setResonancePitch,
+    setResonanceInterval,
     setLayerEqBand,
     resetLayerEq,
     acknowledgeHeadphones,

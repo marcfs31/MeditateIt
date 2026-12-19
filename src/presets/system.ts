@@ -1578,6 +1578,164 @@ const PULSE_WALK: Preset = systemPreset(
   ['isochronic', '1.7hz', 'walk', 'pulse'],
 )
 
+/* ─── Sound healing ────────────────────────────────────────────────────
+ * Built around the struck-instrument layer (singing bowls / tuning forks),
+ * combined with Solfeggio tones, beats and nature beds. Grouped by the
+ * listening intention people usually bring: rest, clarity, balance.
+ */
+
+/** Singing bowls — slow bowl strikes over a very low brown floor. */
+const SINGING_BOWLS: Preset = systemPreset(
+  'singing-bowls',
+  'Singing bowls',
+  15 * 60,
+  {
+    noise: { enabled: true, kind: 'brown', highpassHz: 20, lowpassHz: 600 },
+    tone: { enabled: false, frequencyHz: 528, solfeggioId: '528', mildDetuneCents: 0 },
+    beat: { enabled: false, mode: 'off', carrierHz: 220, beatHz: 6, pulseDepth: 0.7 },
+    nature: { enabled: false, soundId: null, brightness: 0.5 },
+    resonance: { enabled: true, instrument: 'bowl', pitchHz: 136.1, intervalSec: 12 },
+    gains: { noise: 0.12, tone: 0, beat: 0, nature: 0, resonance: 0.32 },
+    fadeInSec: 6,
+    fadeOutSec: 16,
+  },
+  ['healing', 'calm'],
+  ['bowl', 'singing bowl', 'himalayan', '136.1', 'om', 'sound healing'],
+)
+
+/** Tuning fork — clear 128 Hz fork strikes with a soft pink floor. */
+const TUNING_FORK: Preset = systemPreset(
+  'tuning-fork',
+  'Tuning fork',
+  10 * 60,
+  {
+    noise: { enabled: true, kind: 'pink', highpassHz: 60, lowpassHz: 4000 },
+    tone: { enabled: false, frequencyHz: 528, solfeggioId: '528', mildDetuneCents: 0 },
+    beat: { enabled: false, mode: 'off', carrierHz: 220, beatHz: 6, pulseDepth: 0.7 },
+    nature: { enabled: false, soundId: null, brightness: 0.5 },
+    resonance: { enabled: true, instrument: 'fork', pitchHz: 128, intervalSec: 9 },
+    gains: { noise: 0.12, tone: 0, beat: 0, nature: 0, resonance: 0.3 },
+    fadeInSec: 4,
+    fadeOutSec: 12,
+  },
+  ['healing', 'tones'],
+  ['fork', 'tuning fork', '128', 'sound healing'],
+)
+
+/** Sound bath — every modality at once: bowls, 528 Hz, theta beat, shore. */
+const SOUND_BATH: Preset = systemPreset(
+  'sound-bath',
+  'Sound bath',
+  null,
+  {
+    noise: { enabled: true, kind: 'brown', highpassHz: 20, lowpassHz: 700 },
+    tone: { enabled: true, frequencyHz: 528, solfeggioId: '528', mildDetuneCents: 2 },
+    beat: { enabled: true, mode: 'binaural', carrierHz: 200, beatHz: 6 },
+    nature: { enabled: true, soundId: 'shore', brightness: 0.4 },
+    resonance: { enabled: true, instrument: 'bowl', pitchHz: 110, intervalSec: 14 },
+    gains: { noise: 0.12, tone: 0.08, beat: 0.1, nature: 0.14, resonance: 0.3 },
+    fadeInSec: 10,
+    fadeOutSec: 20,
+  },
+  ['healing', 'calm', 'beats'],
+  ['bowl', '528', 'binaural', '6hz', 'shore', 'sound bath', 'sound healing'],
+)
+
+/** Body ease — rest & recovery: low bowl, 174 Hz, slow pulse, rain. */
+const BODY_EASE: Preset = systemPreset(
+  'body-ease',
+  'Body ease',
+  30 * 60,
+  {
+    noise: { enabled: true, kind: 'brown', highpassHz: 20, lowpassHz: 450 },
+    tone: { enabled: true, frequencyHz: 174, solfeggioId: '174', mildDetuneCents: 3 },
+    beat: { enabled: true, mode: 'isochronic', carrierHz: 180, beatHz: 3, pulseDepth: 0.5 },
+    nature: { enabled: true, soundId: 'rain', brightness: 0.3 },
+    resonance: { enabled: true, instrument: 'bowl', pitchHz: 174, intervalSec: 16 },
+    gains: { noise: 0.2, tone: 0.07, beat: 0.08, nature: 0.16, resonance: 0.26 },
+    fadeInSec: 10,
+    fadeOutSec: 24,
+  },
+  ['healing', 'sleep'],
+  ['bowl', '174', 'isochronic', 'rain', 'rest', 'body', 'sound healing'],
+)
+
+/** Clear mind — mental clarity: 256 Hz fork, 741 Hz, ~10 Hz pulse, forest. */
+const CLEAR_MIND: Preset = systemPreset(
+  'clear-mind',
+  'Clear mind',
+  15 * 60,
+  {
+    noise: { enabled: true, kind: 'pink', highpassHz: 60, lowpassHz: 6000 },
+    tone: { enabled: true, frequencyHz: 741, solfeggioId: '741', mildDetuneCents: 0 },
+    beat: { enabled: true, mode: 'isochronic', carrierHz: 240, beatHz: 10, pulseDepth: 0.6 },
+    nature: { enabled: true, soundId: 'forest', brightness: 0.55 },
+    resonance: { enabled: true, instrument: 'fork', pitchHz: 256, intervalSec: 10 },
+    gains: { noise: 0.14, tone: 0.07, beat: 0.09, nature: 0.12, resonance: 0.26 },
+    fadeInSec: 4,
+    fadeOutSec: 10,
+  },
+  ['healing', 'focus'],
+  ['fork', '256', '741', 'isochronic', '10hz', 'forest', 'clarity', 'sound healing'],
+)
+
+/** Heart balance — emotional balance: 256 Hz bowl, 639 Hz, ~7 Hz beat, wind. */
+const HEART_BALANCE: Preset = systemPreset(
+  'heart-balance',
+  'Heart balance',
+  20 * 60,
+  {
+    noise: { enabled: true, kind: 'pink', highpassHz: 40, lowpassHz: 4500 },
+    tone: { enabled: true, frequencyHz: 639, solfeggioId: '639', mildDetuneCents: 2 },
+    beat: { enabled: true, mode: 'binaural', carrierHz: 210, beatHz: 7 },
+    nature: { enabled: true, soundId: 'wind', brightness: 0.45 },
+    resonance: { enabled: true, instrument: 'bowl', pitchHz: 256, intervalSec: 13 },
+    gains: { noise: 0.12, tone: 0.08, beat: 0.1, nature: 0.1, resonance: 0.28 },
+    fadeInSec: 8,
+    fadeOutSec: 16,
+  },
+  ['healing', 'calm', 'beats'],
+  ['bowl', '256', '639', 'binaural', 'wind', 'balance', 'emotional', 'sound healing'],
+)
+
+/** Forest bowls — sparse 432 Hz bowl strikes in a forest; no noise. */
+const FOREST_BOWLS: Preset = systemPreset(
+  'forest-bowls',
+  'Forest bowls',
+  20 * 60,
+  {
+    noise: { enabled: false, kind: 'pink', highpassHz: 40, lowpassHz: 8000 },
+    tone: { enabled: false, frequencyHz: 432, mildDetuneCents: 0 },
+    beat: { enabled: false, mode: 'off', carrierHz: 220, beatHz: 6, pulseDepth: 0.7 },
+    nature: { enabled: true, soundId: 'forest', brightness: 0.5 },
+    resonance: { enabled: true, instrument: 'bowl', pitchHz: 432, intervalSec: 18 },
+    gains: { noise: 0, tone: 0, beat: 0, nature: 0.22, resonance: 0.24 },
+    fadeInSec: 6,
+    fadeOutSec: 14,
+  },
+  ['healing', 'nature'],
+  ['bowl', '432', 'forest', 'nature', 'sound healing'],
+)
+
+/** Solfeggio forks — 528 Hz fork strikes over a matching 528 Hz tone. */
+const SOLFEGGIO_FORKS: Preset = systemPreset(
+  'solfeggio-forks',
+  'Solfeggio forks',
+  10 * 60,
+  {
+    noise: { enabled: true, kind: 'pink', highpassHz: 60, lowpassHz: 5000 },
+    tone: { enabled: true, frequencyHz: 528, solfeggioId: '528', mildDetuneCents: 0 },
+    beat: { enabled: false, mode: 'off', carrierHz: 220, beatHz: 6, pulseDepth: 0.7 },
+    nature: { enabled: false, soundId: null, brightness: 0.5 },
+    resonance: { enabled: true, instrument: 'fork', pitchHz: 528, intervalSec: 11 },
+    gains: { noise: 0.1, tone: 0.1, beat: 0, nature: 0, resonance: 0.24 },
+    fadeInSec: 5,
+    fadeOutSec: 12,
+  },
+  ['healing', 'tones'],
+  ['fork', '528', 'solfeggio', 'sound healing'],
+)
+
 /** Read-only system templates — clone before editing. */
 export const SYSTEM_PRESETS: readonly Preset[] = Object.freeze([
   DAILY_CALM,
@@ -1630,6 +1788,14 @@ export const SYSTEM_PRESETS: readonly Preset[] = Object.freeze([
   CANYON_WIND,
   TIDE_POOL,
   CEDAR_DUSK,
+  SINGING_BOWLS,
+  TUNING_FORK,
+  SOUND_BATH,
+  BODY_EASE,
+  CLEAR_MIND,
+  HEART_BALANCE,
+  FOREST_BOWLS,
+  SOLFEGGIO_FORKS,
 ])
 
 const BY_ID = new Map(SYSTEM_PRESETS.map((p) => [p.id, p]))

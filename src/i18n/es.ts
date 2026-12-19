@@ -61,6 +61,17 @@ export const es: Messages = {
       s > 0 ? `${m}m ${s}s` : `${m}m`,
     historyHours: (h: number, m: number) =>
       m > 0 ? `${h}h ${m}m` : `${h}h`,
+    healing: {
+      title: 'Sobre la sanación sonora',
+      lede: 'La sanación sonora usa sonidos resonantes para ayudarte a bajar el ritmo y asentarte. MeditateIt sintetiza cada uno en directo para que puedas combinarlos libremente:',
+      bowls: 'Cuencos tibetanos — golpes profundos con un zumbido lento y ondulante. Están en la capa Cuencos y diapasones.',
+      binaural: 'Pulsos binaurales — un tono ligeramente distinto en cada oído (requiere auriculares). Los pulsos isocrónicos funcionan con altavoces.',
+      forks: 'Diapasones — un tono único, claro y preciso que resuena largo rato.',
+      solfeggio: 'Frecuencias solfeggio — los tonos con nombre de 174 a 963 Hz en la capa Tono.',
+      nature: 'Sonidos de la naturaleza — lluvia, orilla, viento y bosque.',
+      intention: 'Elige según tu intención: Cuerpo en calma para descansar, Mente clara para la claridad mental, Equilibrio del corazón para el equilibrio emocional, o Baño de sonido para todo a la vez. Busca un espacio tranquilo, mantén el volumen bajo y vuelve con regularidad.',
+      disclaimer: 'Solo para relajación y escucha. Estos sonidos no son un tratamiento médico.',
+    },
   },
 
   categories: {
@@ -70,6 +81,7 @@ export const es: Messages = {
     nature: 'Naturaleza',
     beats: 'Pulsos',
     tones: 'Tonos',
+    healing: 'Sanación sonora',
   },
 
   blurbs: {
@@ -123,6 +135,14 @@ export const es: Messages = {
     'canyon-wind': 'Espacio abierto dominado por el viento',
     'tide-pool': 'Orilla con tono 285 Hz disperso',
     'cedar-dusk': 'Bosque de atardecer con marrón suave',
+    'singing-bowls': 'Golpes lentos de cuenco sobre un fondo marrón grave',
+    'tuning-fork': 'Diapasón nítido de 128 Hz sobre un rosa suave',
+    'sound-bath': 'Cuencos, 528 Hz, pulso de ~6 Hz y orilla a la vez',
+    'body-ease': 'Descanso: cuenco grave, 174 Hz, pulso lento y lluvia',
+    'clear-mind': 'Claridad: diapasón de 256 Hz, 741 Hz, pulso de ~10 Hz, bosque',
+    'heart-balance': 'Equilibrio: cuenco de 256 Hz, 639 Hz, pulso de ~7 Hz, viento',
+    'forest-bowls': 'Golpes espaciados de cuenco de 432 Hz en un bosque',
+    'solfeggio-forks': 'Diapasón de 528 Hz sobre un tono a juego',
   },
 
   systemPresets: {
@@ -179,6 +199,15 @@ export const es: Messages = {
   },
 
   systemSequences: {
+    'sound-healing-journey': {
+      name: 'Viaje de sanación sonora',
+      summary: 'Diapasón → baño de sonido → cuerpo en calma',
+      stages: {
+        'sh-1': 'Llegada con diapasón',
+        'sh-2': 'Baño de sonido',
+        'sh-3': 'Cuerpo en calma',
+      },
+    },
     'wind-down': {
       name: 'Bajar el ritmo',
       summary: 'Calma suave → cama rosa → sueño',
@@ -314,6 +343,14 @@ export const es: Messages = {
     exploreNote:
       '¿Prefieres un recorrido guiado por etapas? Las secuencias están en la pantalla de inicio.',
     browseSequences: 'Ver secuencias',
+    'singing-bowls': 'Cuencos tibetanos',
+    'tuning-fork': 'Diapasón',
+    'sound-bath': 'Baño de sonido',
+    'body-ease': 'Cuerpo en calma',
+    'clear-mind': 'Mente clara',
+    'heart-balance': 'Equilibrio del corazón',
+    'forest-bowls': 'Cuencos del bosque',
+    'solfeggio-forks': 'Diapasones solfeggio',
     customName: 'Personalizado',
     myPreset: 'Mi preajuste',
     mineSuffix: (name) => `${name} (mío)`,
@@ -373,6 +410,14 @@ export const es: Messages = {
     natureShore: 'orilla',
     natureWind: 'viento',
     natureForest: 'bosque',
+    resonance: 'Cuencos y diapasones',
+    resonanceInstrument: 'Instrumento',
+    resonanceBowl: 'cuenco tibetano',
+    resonanceFork: 'diapasón',
+    resonancePitch: 'Tono (Hz)',
+    resonanceInterval: (s) => `Golpe cada ~${s} s`,
+    resonanceIntervalAria: 'Tiempo entre golpes',
+    resonanceNote: 'Golpes sintetizados que resuenan y se desvanecen — para la escucha y la relajación, no un tratamiento.',
   },
 
   sequence: {

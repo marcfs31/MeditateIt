@@ -61,6 +61,17 @@ export const pt: Messages = {
       s > 0 ? `${m}m ${s}s` : `${m}m`,
     historyHours: (h: number, m: number) =>
       m > 0 ? `${h}h ${m}m` : `${h}h`,
+    healing: {
+      title: 'Sobre a cura sonora',
+      lede: 'A cura sonora usa sons ressonantes para ajudar a abrandar e a assentar. O MeditateIt sintetiza cada um ao vivo, para que os possa combinar livremente:',
+      bowls: 'Taças tibetanas — toques profundos com um zumbido lento e ondulante. Estão na camada Taças e diapasões.',
+      binaural: 'Batidas binaurais — um tom ligeiramente diferente em cada ouvido (requer auscultadores). Os pulsos isocrónicos funcionam em altifalantes.',
+      forks: 'Diapasões — um único tom, claro e preciso, que ressoa durante muito tempo.',
+      solfeggio: 'Frequências solfeggio — os tons com nome de 174 a 963 Hz na camada Tom.',
+      nature: 'Sons da natureza — chuva, beira-mar, vento e floresta.',
+      intention: 'Escolha pela intenção: Corpo em calma para descansar, Mente clara para clareza mental, Equilíbrio do coração para equilíbrio emocional, ou Banho de som para tudo junto. Procure um espaço tranquilo, mantenha o volume baixo e volte com regularidade.',
+      disclaimer: 'Apenas para relaxamento e escuta. Estes sons não são um tratamento médico.',
+    },
   },
 
   categories: {
@@ -70,6 +81,7 @@ export const pt: Messages = {
     nature: 'Natureza',
     beats: 'Batidas',
     tones: 'Tons',
+    healing: 'Cura sonora',
   },
 
   blurbs: {
@@ -123,6 +135,14 @@ export const pt: Messages = {
     'canyon-wind': 'Espaço aberto dominado pelo vento',
     'tide-pool': 'Costa com tom 285 Hz esparso',
     'cedar-dusk': 'Floresta do entardecer com castanho suave',
+    'singing-bowls': 'Toques lentos de taça sobre um fundo castanho grave',
+    'tuning-fork': 'Diapasão nítido de 128 Hz sobre um rosa suave',
+    'sound-bath': 'Taças, 528 Hz, pulso de ~6 Hz e beira-mar juntos',
+    'body-ease': 'Descanso: taça grave, 174 Hz, pulso lento e chuva',
+    'clear-mind': 'Clareza: diapasão de 256 Hz, 741 Hz, pulso de ~10 Hz, floresta',
+    'heart-balance': 'Equilíbrio: taça de 256 Hz, 639 Hz, pulso de ~7 Hz, vento',
+    'forest-bowls': 'Toques espaçados de taça de 432 Hz numa floresta',
+    'solfeggio-forks': 'Diapasão de 528 Hz sobre um tom a condizer',
   },
 
   systemPresets: {
@@ -179,6 +199,15 @@ export const pt: Messages = {
   },
 
   systemSequences: {
+    'sound-healing-journey': {
+      name: 'Jornada de cura sonora',
+      summary: 'Diapasão → banho de som → corpo em calma',
+      stages: {
+        'sh-1': 'Chegada com diapasão',
+        'sh-2': 'Banho de som',
+        'sh-3': 'Corpo em calma',
+      },
+    },
     'wind-down': {
       name: 'Desacelerar',
       summary: 'Calma suave → leito rosa → sono',
@@ -314,6 +343,14 @@ export const pt: Messages = {
     exploreNote:
       'Preferes um percurso guiado por etapas? As sequências estão no ecrã inicial.',
     browseSequences: 'Ver sequências',
+    'singing-bowls': 'Taças tibetanas',
+    'tuning-fork': 'Diapasão',
+    'sound-bath': 'Banho de som',
+    'body-ease': 'Corpo em calma',
+    'clear-mind': 'Mente clara',
+    'heart-balance': 'Equilíbrio do coração',
+    'forest-bowls': 'Taças da floresta',
+    'solfeggio-forks': 'Diapasões solfeggio',
     customName: 'Personalizado',
     myPreset: 'A minha predefinição',
     mineSuffix: (name) => `${name} (meu)`,
@@ -373,6 +410,14 @@ export const pt: Messages = {
     natureShore: 'costa',
     natureWind: 'vento',
     natureForest: 'floresta',
+    resonance: 'Taças e diapasões',
+    resonanceInstrument: 'Instrumento',
+    resonanceBowl: 'taça tibetana',
+    resonanceFork: 'diapasão',
+    resonancePitch: 'Tom (Hz)',
+    resonanceInterval: (s) => `Toque a cada ~${s} s`,
+    resonanceIntervalAria: 'Tempo entre toques',
+    resonanceNote: 'Toques sintetizados que ressoam e se desvanecem — para escuta e relaxamento, não um tratamento.',
   },
 
   sequence: {

@@ -4,6 +4,7 @@ export const PRESET_CATEGORY_IDS = [
   'focus',
   'sleep',
   'calm',
+  'healing',
   'nature',
   'beats',
   'tones',

@@ -62,6 +62,17 @@ export const en = {
       s > 0 ? `${m}m ${s}s` : `${m}m`,
     historyHours: (h: number, m: number) =>
       m > 0 ? `${h}h ${m}m` : `${h}h`,
+    healing: {
+      title: 'About sound healing',
+      lede: 'Sound healing uses resonant sound to help you slow down and settle. MeditateIt synthesizes each of these live, so you can combine them freely:',
+      bowls: 'Singing bowls — deep strikes with a slow, wavering hum. Find them in the Bowls & forks layer.',
+      binaural: 'Binaural beats — a slightly different tone in each ear (headphones needed). Isochronic pulses work on speakers.',
+      forks: 'Tuning forks — one clear, precise pitch that rings for a long time.',
+      solfeggio: 'Solfeggio frequencies — the named tones from 174 to 963 Hz in the Tone layer.',
+      nature: 'Nature sounds — rain, shore, wind and forest beds.',
+      intention: 'Choose by intention: Body ease for rest, Clear mind for mental clarity, Heart balance for emotional balance, or Sound bath for everything together. Find a quiet space, keep the volume low and come back regularly.',
+      disclaimer: 'For relaxation and listening only. These sounds are not a medical treatment.',
+    },
   },
 
   categories: {
@@ -71,6 +82,7 @@ export const en = {
     nature: 'Nature',
     beats: 'Beats',
     tones: 'Tones',
+    healing: 'Sound healing',
   },
 
   blurbs: {
@@ -124,6 +136,14 @@ export const en = {
     'canyon-wind': 'Wind-forward open space',
     'tide-pool': 'Shore with a sparse 285 Hz tone',
     'cedar-dusk': 'Forest evening with soft brown',
+    'singing-bowls': 'Slow singing bowl strikes over a low brown floor',
+    'tuning-fork': 'Clear 128 Hz tuning fork with a soft pink floor',
+    'sound-bath': 'Bowls, 528 Hz, ~6 Hz beat and shore together',
+    'body-ease': 'Rest: low bowl, 174 Hz, slow pulse and rain',
+    'clear-mind': 'Clarity: 256 Hz fork, 741 Hz, ~10 Hz pulse, forest',
+    'heart-balance': 'Balance: 256 Hz bowl, 639 Hz, ~7 Hz beat, wind',
+    'forest-bowls': 'Sparse 432 Hz bowl strikes in a forest',
+    'solfeggio-forks': '528 Hz fork strikes over a matching tone',
   } as Record<string, string>,
 
   systemPresets: {
@@ -180,6 +200,15 @@ export const en = {
   } as Record<string, string>,
 
   systemSequences: {
+    'sound-healing-journey': {
+      name: 'Sound healing journey',
+      summary: 'Tuning fork → sound bath → body ease',
+      stages: {
+        'sh-1': 'Fork arrival',
+        'sh-2': 'Sound bath',
+        'sh-3': 'Body ease',
+      },
+    },
     'wind-down': {
       name: 'Wind down',
       summary: 'Soft calm → pink bed → sleep',
@@ -327,6 +356,14 @@ export const en = {
     exploreNote:
       'Prefer a guided multi-stage path? Sequences are on the home screen.',
     browseSequences: 'Browse sequences',
+    'singing-bowls': 'Singing bowls',
+    'tuning-fork': 'Tuning fork',
+    'sound-bath': 'Sound bath',
+    'body-ease': 'Body ease',
+    'clear-mind': 'Clear mind',
+    'heart-balance': 'Heart balance',
+    'forest-bowls': 'Forest bowls',
+    'solfeggio-forks': 'Solfeggio forks',
     customName: 'Custom',
     myPreset: 'My preset',
     mineSuffix: (name: string) => `${name} (mine)`,
@@ -387,6 +424,14 @@ export const en = {
     natureShore: 'shore',
     natureWind: 'wind',
     natureForest: 'forest',
+    resonance: 'Bowls & forks',
+    resonanceInstrument: 'Instrument',
+    resonanceBowl: 'singing bowl',
+    resonanceFork: 'tuning fork',
+    resonancePitch: 'Pitch (Hz)',
+    resonanceInterval: (s: number) => `Strike every ~${s}s`,
+    resonanceIntervalAria: 'Time between strikes',
+    resonanceNote: 'Synthesized strikes that ring out and fade — for listening and relaxation, not a treatment.',
   },
 
   sequence: {
