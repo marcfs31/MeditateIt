@@ -582,6 +582,9 @@ export const ca: Messages = {
     termsAsIsHeading: 'Tal com és',
     termsAsIsBody:
       'El programari s’ofereix tal com és, sense garanties de cap mena. La reproducció, els temporitzadors i la persistència poden fallar o comportar-se diferent segons el navegador i el dispositiu.',
+    termsLicenseHeading: 'Propietat i llicència',
+    termsLicenseBody:
+      'MeditateIt és © 2026 Marc Fors. Tots els drets reservats. El codi font és públic perquè el puguis llegir, i pots fer servir aquesta app per a l’escolta personal. Copiar, modificar, redistribuir o reutilitzar el codi, els presets o els dissenys de so requereix el permís escrit de Marc Fors. Consulta el fitxer LICENSE del repositori.',
     termsWellnessHeading: 'No és tractament mèdic',
     termsWellnessP1:
       'MeditateIt no és un dispositiu mèdic i no està destinat a diagnosticar, tractar, curar ni prevenir cap afecció. Si tens dubtes de salut, parla amb un professional qualificat.',

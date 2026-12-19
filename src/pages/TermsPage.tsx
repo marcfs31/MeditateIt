@@ -24,6 +24,11 @@ export default function TermsPage() {
         <p>{legal.termsAsIsBody}</p>
       </section>
 
+      <section className="legal-section" aria-labelledby="terms-license">
+        <h2 id="terms-license">{legal.termsLicenseHeading}</h2>
+        <p>{legal.termsLicenseBody}</p>
+      </section>
+
       <section className="legal-section" aria-labelledby="terms-wellness">
         <h2 id="terms-wellness">{legal.termsWellnessHeading}</h2>
         <p>{legal.termsWellnessP1}</p>

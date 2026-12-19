@@ -199,4 +199,4 @@ The CSP meta tag in `index.html` still applies in the browser. GitHub Pages does
 
 ## License
 
-Private / unlicensed unless a `LICENSE` file is added. Treat as source-available for portfolio viewing until stated otherwise.
+© 2026 Marc Fors. All rights reserved; see [LICENSE](LICENSE). The source is public so you can read it, and anyone can use the hosted app for personal use. Copying, modifying, redistributing or reusing the code or its sound designs needs Marc Fors's written permission. Bundled fonts and npm packages keep their own licenses.
