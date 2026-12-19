@@ -563,6 +563,34 @@
   flex-wrap: wrap;
 }
 
+/* "Sound healing" marker on presets (Home list, session switcher, header). */
+.healing-badge {
+  display: inline-block;
+  margin-left: 0.45em;
+  padding: 0.05em 0.5em;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  background-color: var(--accent-muted);
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 0.72em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  vertical-align: 0.12em;
+  white-space: nowrap;
+}
+
+.session-hero > .healing-badge {
+  margin: -0.2rem auto 0.4rem;
+}
+
+.chip.is-selected .healing-badge {
+  border-color: currentColor;
+  background-color: transparent;
+  color: inherit;
+}
+
 .healing-intro {
   margin: 0 0 var(--space-2);
   padding: 1rem 1.1rem;

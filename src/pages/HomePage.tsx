@@ -10,12 +10,14 @@ import {
 } from '../components/session/bridges'
 import {
   formatLocaleDateTime,
+  systemPresetBlurb,
   systemPresetLabel,
   systemSequenceLabel,
   type Messages,
 } from '../i18n'
 import { useI18n } from '../i18n/useI18n'
 import {
+  isHealingPreset,
   isSystemPresetId,
   PRESET_CATEGORY_IDS,
   type Preset,
@@ -51,8 +53,9 @@ function formatSequenceDurationLabel(
   return messages.home.sequenceDuration(m, sequence.stages.length)
 }
 
-function presetBlurb(id: string, messages: Messages): string | undefined {
-  return messages.blurbs[id]
+/** `messages` is passed so callers re-render on locale change. */
+function presetBlurb(id: string, _messages: Messages): string | undefined {
+  return systemPresetBlurb(id)
 }
 
 function matchesCategory(
@@ -71,11 +74,16 @@ function matchesSearch(
   const q = query.trim().toLowerCase()
   if (!q) return true
   const name = systemPresetLabel(preset.id, preset.name).toLowerCase()
-  const blurb = (messages.blurbs[preset.id] ?? '').toLowerCase()
+  const blurb = (presetBlurb(preset.id, messages) ?? '').toLowerCase()
   const tags = (preset.tags ?? []).join(' ').toLowerCase()
   const id = preset.id.toLowerCase()
+  const categories = (preset.categories ?? [])
+    .map((c) => messages.categories[c])
+    .join(' ')
+    .toLowerCase()
   return (
     name.includes(q) ||
+    categories.includes(q) ||
     blurb.includes(q) ||
     tags.includes(q) ||
     id.includes(q)
@@ -458,6 +466,11 @@ export default function HomePage() {
                 <Link className="preset-link" to={`/session/${preset.id}`}>
                   <span className="preset-name">
                     {systemPresetLabel(preset.id, preset.name)}
+                    {isHealingPreset(preset) && (
+                      <span className="healing-badge">
+                        {messages.categories.healing}
+                      </span>
+                    )}
                   </span>
                   <span className="preset-meta">
                     {presetBlurb(preset.id, messages) ??

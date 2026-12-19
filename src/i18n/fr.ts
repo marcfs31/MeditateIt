@@ -196,9 +196,94 @@ export const fr: Messages = {
     'canyon-wind': 'Vent de canyon',
     'tide-pool': 'Mare de marée',
     'cedar-dusk': 'Cèdre au crépuscule',
+    'singing-bowls': 'Bols chantants',
+    'tuning-fork': 'Diapason',
+    'sound-bath': 'Bain sonore',
+    'body-ease': 'Corps apaisé',
+    'clear-mind': 'Esprit clair',
+    'heart-balance': 'Équilibre du cœur',
+    'forest-bowls': 'Bols en forêt',
+    'solfeggio-forks': 'Diapasons solfège',
+  },
+
+  healingMix: {
+    intentions: {
+      rest: 'Repos',
+      sleep: 'Sommeil',
+      clarity: 'Clarté',
+      focus: 'Concentration',
+      balance: 'Équilibre',
+      calm: 'Calme',
+      grounding: 'Ancrage',
+      renewal: 'Renouveau',
+      meditation: 'Méditation',
+      release: 'Lâcher-prise',
+    },
+    bowl: 'bol',
+    fork: 'diapason',
+    name: (intention, pitch, instrument, tone) =>
+      `${intention} : ${instrument} ${pitch} Hz + ${tone} Hz`,
+    strikeEvery: (instrument, s) =>
+      `${instrument.charAt(0).toLocaleUpperCase()}${instrument.slice(1)} toutes les ~${s} s`,
+    pulse: (hz) => `pulsation ~${hz} Hz`,
+    binaural: (hz) => `binaural ~${hz} Hz`,
   },
 
   systemSequences: {
+    'evening-release': {
+      name: 'Lâcher-prise du soir',
+      summary: 'Lâcher-prise → repos → sommeil, avec des bols',
+      stages: {
+        'er-1': 'Lâcher prise',
+        'er-2': 'Repos',
+        'er-3': 'Sommeil',
+      },
+    },
+    'morning-renewal': {
+      name: 'Renouveau du matin',
+      summary: 'Diapasons : renouveau → clarté → concentration',
+      stages: {
+        'mr-1': 'Éveil',
+        'mr-2': 'Clarté',
+        'mr-3': 'Concentration',
+      },
+    },
+    'heart-opening': {
+      name: 'Ouverture du cœur',
+      summary: 'Calme → équilibre → équilibre du cœur',
+      stages: {
+        'ho-1': 'Se poser',
+        'ho-2': 'Équilibre',
+        'ho-3': 'Cœur',
+      },
+    },
+    'grounding-circle': {
+      name: 'Ancrage',
+      summary: 'Bols graves avec forêt et pluie',
+      stages: {
+        'gc-1': 'Racine',
+        'gc-2': 'Terre',
+        'gc-3': 'Forêt',
+      },
+    },
+    'deep-meditation': {
+      name: 'Méditation profonde',
+      summary: 'Diapason → bain sonore → immobilité',
+      stages: {
+        'dm-1': 'Arriver',
+        'dm-2': 'Bain sonore',
+        'dm-3': 'Immobilité',
+      },
+    },
+    'sleep-sound-bath': {
+      name: 'Bain sonore du sommeil',
+      summary: 'Bols → pulsation lente → lit de nuit',
+      stages: {
+        'ss-1': 'Bols',
+        'ss-2': 'Ralentir',
+        'ss-3': 'Nuit',
+      },
+    },
     'sound-healing-journey': {
       name: 'Voyage de soin sonore',
       summary: 'Diapason → bain sonore → corps apaisé',
@@ -343,14 +428,6 @@ export const fr: Messages = {
     exploreNote:
       'Vous préférez un parcours guidé multi-étapes ? Les séquences sont sur l’écran d’accueil.',
     browseSequences: 'Parcourir les séquences',
-    'singing-bowls': 'Bols chantants',
-    'tuning-fork': 'Diapason',
-    'sound-bath': 'Bain sonore',
-    'body-ease': 'Corps apaisé',
-    'clear-mind': 'Esprit clair',
-    'heart-balance': 'Équilibre du cœur',
-    'forest-bowls': 'Bols en forêt',
-    'solfeggio-forks': 'Diapasons solfège',
     customName: 'Personnalisé',
     myPreset: 'Mon préréglage',
     mineSuffix: (name) => `${name} (à moi)`,

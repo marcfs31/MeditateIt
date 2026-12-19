@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { LAYER_EQ_FREQ } from '../../audio'
 import { systemPresetLabel, type Messages } from '../../i18n'
+import { getHealingMixSpec, isHealingPreset, type Preset } from '../../presets'
 import { useI18n } from '../../i18n/useI18n'
 import {
   NATURE_SOUNDS,
@@ -70,6 +71,17 @@ function resonanceInstrumentLabel(
   return id === 'fork'
     ? messages.controls.resonanceFork
     : messages.controls.resonanceBowl
+}
+
+/**
+ * The switcher would hold ~150 chips with every generated healing mix, so
+ * those only appear for the intention you're already in (e.g. all "Rest"
+ * mixes while playing a Rest mix). Home lists all of them.
+ */
+function visibleInSwitcher(p: Preset, current: Preset): boolean {
+  const spec = getHealingMixSpec(p.id)
+  if (!spec || p.id === current.id) return true
+  return getHealingMixSpec(current.id)?.intention === spec.intention
 }
 
 interface SessionControlsProps {
@@ -187,6 +199,9 @@ export function SessionControls({ session }: SessionControlsProps) {
         <p className="session-kicker">
           {systemPresetLabel(preset.id, preset.name)}
         </p>
+        {isHealingPreset(preset) && (
+          <span className="healing-badge">{messages.categories.healing}</span>
+        )}
         {/* Timer is visual only — no per-second aria-live. Status region below. */}
         <p className="session-timer" aria-hidden="true">
           {timerText}
@@ -242,7 +257,9 @@ export function SessionControls({ session }: SessionControlsProps) {
           role="radiogroup"
           aria-labelledby="preset-switch-label"
         >
-          {switchablePresets.map((p) => {
+          {switchablePresets
+            .filter((p) => visibleInSwitcher(p, preset))
+            .map((p) => {
             const selected = preset.id === p.id
             return (
               <button
@@ -255,6 +272,11 @@ export function SessionControls({ session }: SessionControlsProps) {
                 onClick={() => switchPreset(p.id)}
               >
                 {systemPresetLabel(p.id, p.name)}
+                {isHealingPreset(p) && (
+                  <span className="healing-badge">
+                    {messages.categories.healing}
+                  </span>
+                )}
               </button>
             )
           })}

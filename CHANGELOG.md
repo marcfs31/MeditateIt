@@ -8,6 +8,31 @@ retroactively from the git history.
 
 ## [Unreleased]
 
+## [1.6.0] — 2026-12-19
+
+### Added
+
+- **100 sound healing mixes.** 92 new presets join the 8 from 1.5.0, grouped
+  by intention: Rest, Sleep, Clarity, Focus, Balance, Calm, Grounding,
+  Renewal, Meditation and Release. Each pairs a singing bowl or tuning fork
+  with a Solfeggio tone, a beat suited to the intention and a nature bed, and
+  is named after what you hear, for example "Rest: 174 Hz bowl + 285 Hz".
+- **6 more sound healing sessions** (sequences): Evening release, Morning
+  renewal, Heart opening, Grounding, Deep meditation and Sleep sound bath.
+- A **Sound healing** badge on every healing preset in the Home list, on the
+  session screen and in the preset switcher. Searching for "sound healing"
+  (in any language) finds them.
+
+### Changed
+
+- The session's preset switcher shows the generated healing mixes only for
+  the intention you are already in, so it stays short. Home lists them all.
+
+### Fixed
+
+- The 8 sound healing presets from 1.5.0 showed English names in Spanish,
+  Catalan, French and Portuguese.
+
 ## [1.5.0] — 2026-12-19
 
 ### Added
@@ -200,7 +225,8 @@ First public release, hosted on GitHub Pages.
 - System preset recipes with local persistence.
 - Home and live session screens wired to the audio engine and presets.
 
-[Unreleased]: https://github.com/marcfs31/MeditateIt/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/marcfs31/MeditateIt/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/marcfs31/MeditateIt/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/marcfs31/MeditateIt/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/marcfs31/MeditateIt/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/marcfs31/MeditateIt/compare/v1.2.0...v1.3.0
