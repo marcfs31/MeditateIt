@@ -2,6 +2,10 @@ import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { isAudioPlaybackActive } from '../pwa/audioPlaybackGate'
+import {
+  createUpdateChecker,
+  UPDATE_CHECK_INTERVAL_MS,
+} from '../pwa/updateCheck'
 
 /** Quiet settle after audio stops / route change before claiming the waiting SW. */
 const QUIET_MS = 900
@@ -10,6 +14,10 @@ const BUSY_POLL_MS = 1500
 
 /**
  * Smart PWA auto-update (registerType: prompt).
+ *
+ * New releases are looked for every 30 minutes, when the app returns to the
+ * foreground and when the device comes back online (see `updateCheck.ts`),
+ * so installed apps pick them up without a relaunch.
  *
  * When a waiting service worker is ready:
  * - Apply automatically after idle / navigation / a short quiet window.
@@ -26,6 +34,22 @@ export default function PwaChrome() {
     updateServiceWorker,
   } = useRegisterSW({
     immediate: true,
+    onRegisteredSW(_swUrl, registration) {
+      if (!registration) return
+      const maybeCheck = createUpdateChecker({
+        update: () => registration.update(),
+        isInstalling: () => registration.installing != null,
+        isOnline: () => navigator.onLine !== false,
+        now: () => Date.now(),
+      })
+      const check = () => void maybeCheck()
+      // Lives as long as the page: the registration callback runs once.
+      window.setInterval(check, UPDATE_CHECK_INTERVAL_MS)
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') check()
+      })
+      window.addEventListener('online', check)
+    },
   })
 
   useEffect(() => {

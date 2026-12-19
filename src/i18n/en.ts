@@ -380,6 +380,9 @@ export const en = {
     eraseConfirmWithCaches:
       'Erase all MeditateIt data on this device (prefs, saved presets, sequences, session history, and retention setting)? This also clears offline caches and unregisters the service worker. This cannot be undone.',
     aboutHeading: 'About & legal',
+    appVersion: (v: string) => `Version ${v}`,
+    autoUpdateNote:
+      'When a new version is released, the app updates itself in the background the next time nothing is playing — installed apps too.',
     aboutLede:
       'MeditateIt is a generative sound tool for personal wellness and focus. It is not a medical device and is not intended to diagnose, treat, cure, or prevent any condition. If you have health concerns, talk to a qualified professional.',
     exported: (

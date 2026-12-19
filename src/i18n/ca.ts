@@ -376,6 +376,9 @@ export const ca: Messages = {
     eraseConfirmWithCaches:
       'Vols esborrar totes les dades de MeditateIt en aquest dispositiu (preferències, preajustos, seqüències, historial i retenció)? També buida les memòries cau fora de línia i anul·la el service worker. Aquesta acció no es pot desfer.',
     aboutHeading: 'Quant a i legal',
+    appVersion: (v) => `Versió ${v}`,
+    autoUpdateNote:
+      'Quan surt una versió nova, l’app s’actualitza sola en segon pla quan no sona res, també si està instal·lada.',
     aboutLede:
       'MeditateIt és una eina de so generatiu per al benestar personal i la concentració. No és un dispositiu mèdic i no està pensada per diagnosticar, tractar, curar ni prevenir cap afecció. Si tens dubtes de salut, parla amb un professional qualificat.',
     exported: (presetCount, sequenceCount, sessionCount) =>

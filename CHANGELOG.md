@@ -8,11 +8,20 @@ retroactively from the git history.
 
 ## [Unreleased]
 
+## [1.7.0] — 2026-12-19
+
 ### Added
 
+- Installed apps now update themselves. The app checks for a new release
+  every 30 minutes, whenever it comes back to the foreground and when the
+  device goes back online, then installs it in the background and switches
+  over the next time nothing is playing. Before, an app left open or resumed
+  from the background could keep running an old release until relaunched.
+- Settings shows the app version, with a note that updates are automatic.
 - A license (`LICENSE`): MeditateIt is © 2026 Marc Fors, all rights reserved.
   The source stays public to read and the app is free for personal use;
-  copying, changing or reusing the code needs written permission.
+  copying, changing or reusing the code needs written permission. The Terms
+  page has a new Ownership and license section.
 
 ## [1.6.0] — 2026-12-19
 
@@ -231,7 +240,8 @@ First public release, hosted on GitHub Pages.
 - System preset recipes with local persistence.
 - Home and live session screens wired to the audio engine and presets.
 
-[Unreleased]: https://github.com/marcfs31/MeditateIt/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/marcfs31/MeditateIt/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/marcfs31/MeditateIt/compare/v1.6.0...v1.7.0
 [1.6.0]: https://github.com/marcfs31/MeditateIt/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/marcfs31/MeditateIt/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/marcfs31/MeditateIt/compare/v1.3.0...v1.4.0

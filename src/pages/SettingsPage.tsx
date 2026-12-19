@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { APP_VERSION } from '../appVersion'
 import { Link } from 'react-router-dom'
 import { requestThemePreferenceReload } from '../components/useThemePreference'
 import {
@@ -373,6 +374,11 @@ export default function SettingsPage() {
       <section className="settings-section" aria-labelledby="about-heading">
         <h2 id="about-heading">{messages.settings.aboutHeading}</h2>
         <p className="settings-lede">{messages.settings.aboutLede}</p>
+        <p className="settings-lede">
+          <strong>{messages.settings.appVersion(APP_VERSION)}</strong>
+          {' · '}
+          {messages.settings.autoUpdateNote}
+        </p>
         <p className="settings-legal-links">
           <Link to="/privacy">{messages.app.privacy}</Link>
           <span aria-hidden="true"> · </span>
