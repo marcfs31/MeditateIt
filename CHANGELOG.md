@@ -8,6 +8,32 @@ retroactively from the git history.
 
 ## [Unreleased]
 
+## [1.5.0] — 2026-12-19
+
+### Added
+
+- **Bowls & forks**, a new sound layer in every session: synthesized Himalayan
+  singing bowl or tuning fork strikes that ring out and fade. Pick the
+  instrument, a pitch (110, 128, 136.1, 174, 256, 432 or 528 Hz) and how often
+  it is struck (every 5 to 60 seconds). Bowls have the slow, wavering hum of a
+  real bowl; forks ring with one clear pitch. Strikes keep their timing with
+  the screen off, like the nature sounds.
+- **Sound healing** category with 8 presets that combine bowls and forks with
+  Solfeggio tones, beats and nature sounds, chosen by intention: Singing bowls,
+  Tuning fork, Sound bath, Body ease (rest), Clear mind (clarity), Heart
+  balance (emotional balance), Forest bowls and Solfeggio forks.
+- **Sound healing journey** sequence: tuning fork arrival, then a sound bath,
+  then Body ease.
+- A short guide to sound healing on Home when the Sound healing category is
+  selected, covering bowls, binaural beats, tuning forks, Solfeggio
+  frequencies and nature sounds, and how to choose by intention.
+- All new text in English, Spanish, Catalan, French and Portuguese.
+
+### Changed
+
+- Saved presets, sequences and backups now store the Bowls & forks layer.
+  Ones saved by earlier versions still load, with the layer switched off.
+
 ## [1.4.0] — 2026-12-09
 
 ### Added
@@ -174,7 +200,8 @@ First public release, hosted on GitHub Pages.
 - System preset recipes with local persistence.
 - Home and live session screens wired to the audio engine and presets.
 
-[Unreleased]: https://github.com/marcfs31/MeditateIt/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/marcfs31/MeditateIt/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/marcfs31/MeditateIt/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/marcfs31/MeditateIt/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/marcfs31/MeditateIt/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/marcfs31/MeditateIt/compare/v1.1.0...v1.2.0

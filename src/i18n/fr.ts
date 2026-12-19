@@ -61,6 +61,17 @@ export const fr: Messages = {
       s > 0 ? `${m}m ${s}s` : `${m}m`,
     historyHours: (h: number, m: number) =>
       m > 0 ? `${h}h ${m}m` : `${h}h`,
+    healing: {
+      title: 'À propos du soin sonore',
+      lede: 'Le soin sonore utilise des sons résonants pour vous aider à ralentir et à vous poser. MeditateIt synthétise chacun en direct pour que vous puissiez les combiner librement :',
+      bowls: 'Bols chantants — des frappes profondes au bourdonnement lent et ondulant. Dans la couche Bols et diapasons.',
+      binaural: 'Battements binauraux — un ton légèrement différent dans chaque oreille (casque requis). Les pulsations isochrones fonctionnent sur haut-parleurs.',
+      forks: 'Diapasons — une seule hauteur, claire et précise, qui résonne longtemps.',
+      solfeggio: 'Fréquences solfège — les tons nommés de 174 à 963 Hz dans la couche Ton.',
+      nature: 'Sons de la nature — pluie, rivage, vent et forêt.',
+      intention: 'Choisissez selon votre intention : Corps apaisé pour le repos, Esprit clair pour la clarté mentale, Équilibre du cœur pour l’équilibre émotionnel, ou Bain sonore pour tout à la fois. Installez-vous au calme, gardez un volume bas et revenez régulièrement.',
+      disclaimer: 'Pour la détente et l’écoute uniquement. Ces sons ne sont pas un traitement médical.',
+    },
   },
 
   categories: {
@@ -70,6 +81,7 @@ export const fr: Messages = {
     nature: 'Nature',
     beats: 'Battements',
     tones: 'Tons',
+    healing: 'Soin sonore',
   },
 
   blurbs: {
@@ -123,6 +135,14 @@ export const fr: Messages = {
     'canyon-wind': 'Espace ouvert dominé par le vent',
     'tide-pool': 'Rivage avec ton 285 Hz épars',
     'cedar-dusk': 'Forêt du soir avec brun doux',
+    'singing-bowls': 'Frappes lentes de bol sur un fond brun grave',
+    'tuning-fork': 'Diapason net à 128 Hz sur un rose doux',
+    'sound-bath': 'Bols, 528 Hz, pulsation ~6 Hz et rivage ensemble',
+    'body-ease': 'Repos : bol grave, 174 Hz, pulsation lente et pluie',
+    'clear-mind': 'Clarté : diapason 256 Hz, 741 Hz, pulsation ~10 Hz, forêt',
+    'heart-balance': 'Équilibre : bol 256 Hz, 639 Hz, pulsation ~7 Hz, vent',
+    'forest-bowls': 'Frappes espacées de bol à 432 Hz en forêt',
+    'solfeggio-forks': 'Diapason à 528 Hz sur un ton assorti',
   },
 
   systemPresets: {
@@ -179,6 +199,15 @@ export const fr: Messages = {
   },
 
   systemSequences: {
+    'sound-healing-journey': {
+      name: 'Voyage de soin sonore',
+      summary: 'Diapason → bain sonore → corps apaisé',
+      stages: {
+        'sh-1': 'Arrivée au diapason',
+        'sh-2': 'Bain sonore',
+        'sh-3': 'Corps apaisé',
+      },
+    },
     'wind-down': {
       name: 'Descente en douceur',
       summary: 'Calme doux → lit rose → sommeil',
@@ -314,6 +343,14 @@ export const fr: Messages = {
     exploreNote:
       'Vous préférez un parcours guidé multi-étapes ? Les séquences sont sur l’écran d’accueil.',
     browseSequences: 'Parcourir les séquences',
+    'singing-bowls': 'Bols chantants',
+    'tuning-fork': 'Diapason',
+    'sound-bath': 'Bain sonore',
+    'body-ease': 'Corps apaisé',
+    'clear-mind': 'Esprit clair',
+    'heart-balance': 'Équilibre du cœur',
+    'forest-bowls': 'Bols en forêt',
+    'solfeggio-forks': 'Diapasons solfège',
     customName: 'Personnalisé',
     myPreset: 'Mon préréglage',
     mineSuffix: (name) => `${name} (à moi)`,
@@ -373,6 +410,14 @@ export const fr: Messages = {
     natureShore: 'rivage',
     natureWind: 'vent',
     natureForest: 'forêt',
+    resonance: 'Bols et diapasons',
+    resonanceInstrument: 'Instrument',
+    resonanceBowl: 'bol chantant',
+    resonanceFork: 'diapason',
+    resonancePitch: 'Hauteur (Hz)',
+    resonanceInterval: (s) => `Frappe toutes les ~${s} s`,
+    resonanceIntervalAria: 'Temps entre les frappes',
+    resonanceNote: 'Frappes synthétisées qui résonnent puis s’éteignent — pour l’écoute et la détente, pas un traitement.',
   },
 
   sequence: {

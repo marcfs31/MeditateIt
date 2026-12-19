@@ -62,6 +62,7 @@ for (const preset of presets) {
       eq: preset.recipe.beat.eq ?? null,
     },
     nature: preset.recipe.nature,
+    resonance: preset.recipe.resonance ?? null,
     gains: preset.recipe.gains,
   })
   assert.ok(
@@ -75,6 +76,23 @@ for (const cat of PRESET_CATEGORY_IDS) {
   const count = presets.filter((p) => p.categories?.includes(cat)).length
   assert.ok(count >= 1, `category ${cat} has no presets`)
 }
+
+// Sound healing: every preset in the category actually rings a bowl or fork.
+const healing = presets.filter((p) => p.categories?.includes('healing'))
+assert.ok(healing.length >= 6, `expected ≥6 healing presets, got ${healing.length}`)
+for (const preset of healing) {
+  const r = preset.recipe.resonance
+  assert.ok(r?.enabled, `${preset.id} (healing) needs the resonance layer on`)
+  assert.ok(
+    (preset.recipe.gains.resonance ?? 0) > 0,
+    `${preset.id} (healing) needs a resonance gain`,
+  )
+}
+assert.ok(
+  healing.some((p) => p.recipe.resonance?.instrument === 'bowl') &&
+    healing.some((p) => p.recipe.resonance?.instrument === 'fork'),
+  'healing presets cover both bowls and forks',
+)
 
 assert.ok(isSystemPresetId('daily-calm'))
 assert.ok(isSystemPresetId('anxiety-softener'))

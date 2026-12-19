@@ -2,7 +2,7 @@
  * MeditateIt generative audio engine (crossfade + Media Session + nature).
  *
  * Master chain: dual layer banks → master gain → soft limiter → destination
- * Layers per bank: Noise|Tone|Beat|Nature → LayerEq (3-band) → bank bus
+ * Layers per bank: Noise|Tone|Beat|Nature|Resonance → LayerEq (3-band) → bank bus
  *
  * UI usage (from a click/tap handler):
  *
@@ -32,7 +32,7 @@
  * ```
  */
 
-import { FREQ } from './constants'
+import { FREQ, RESONANCE } from './constants'
 
 export { AudioEngine, audioEngine } from './AudioEngine'
 export type {
@@ -50,6 +50,8 @@ export {
   FREQ,
   GAIN,
   RAMP_SEC,
+  RESONANCE,
+  RESONANCE_PITCHES,
   SOLFEGGIO_FREQUENCIES,
 } from './constants'
 export type { SolfeggioHz } from './constants'
@@ -65,6 +67,14 @@ export {
 } from './LayerEq'
 export { NatureLayer } from './NatureLayer'
 export { NoiseLayer } from './NoiseLayer'
+export { ResonanceLayer } from './ResonanceLayer'
+export {
+  clampResonanceInterval,
+  clampResonancePitch,
+  nextStrikeDelaySec,
+  strikeShape,
+} from './resonanceVoice'
+export type { StrikePartial, StrikeShape } from './resonanceVoice'
 export { ToneLayer, clampToneFrequency } from './ToneLayer'
 export {
   bindMediaSessionHandlers,
@@ -99,8 +109,13 @@ export type {
   NatureSoundId,
   NoiseKind,
   NoiseParams,
+  ResonanceInstrument,
+  ResonanceParams,
   ToneParams,
 } from './types'
 
 /** Catalog of procedural nature beds (synthesized, not sample packs). */
 export const NATURE_SOUNDS = FREQ.natureSounds
+
+/** Struck instruments for the sound healing layer. */
+export const RESONANCE_INSTRUMENTS = RESONANCE.instruments

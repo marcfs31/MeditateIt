@@ -5,6 +5,8 @@ import {
   type LayerGains,
   type NatureSoundId,
   type NoiseKind,
+  type ResonanceInstrument,
+  type ResonanceParams,
   type SessionRecipe,
 } from './types.ts'
 
@@ -14,7 +16,11 @@ export const DEFAULT_GAINS: Readonly<LayerGains> = {
   tone: 0.18,
   beat: 0.16,
   nature: 0.2,
+  resonance: 0.22,
 }
+
+/** Gain a recipe's sound healing layer gets when it has none stored. */
+export const DEFAULT_RESONANCE_GAIN = 0.22
 
 export const DEFAULT_FADE_IN_SEC = 6
 export const DEFAULT_FADE_OUT_SEC = 10
@@ -30,10 +36,76 @@ const HPF_MIN = 20
 const HPF_MAX = 2000
 const LPF_MIN = 200
 const LPF_MAX = 16_000
+const RESONANCE_PITCH_MIN = 60
+const RESONANCE_PITCH_MAX = 1000
+const RESONANCE_INTERVAL_MIN = 5
+const RESONANCE_INTERVAL_MAX = 60
 
 const NOISE_KINDS = new Set<NoiseKind>(['white', 'pink', 'brown'])
 const BEAT_MODES = new Set<BeatMode>(['off', 'binaural', 'isochronic'])
 const NATURE_IDS = new Set<NatureSoundId>(['rain', 'shore', 'wind', 'forest'])
+const RESONANCE_INSTRUMENTS = new Set<ResonanceInstrument>(['bowl', 'fork'])
+
+/** Disabled singing-bowl defaults for the sound healing layer. */
+export function createDefaultResonance(): ResonanceParams & {
+  enabled: boolean
+} {
+  return {
+    enabled: false,
+    instrument: 'bowl',
+    pitchHz: 136.1,
+    intervalSec: 12,
+    eq: { ...NEUTRAL_LAYER_EQ },
+  }
+}
+
+/**
+ * The sound healing layer of a recipe, with defaults filled in for recipes
+ * saved before the layer existed.
+ */
+export function recipeResonance(
+  recipe: SessionRecipe,
+): ResonanceParams & { enabled: boolean } {
+  return recipe.resonance ?? createDefaultResonance()
+}
+
+/** The sound healing layer's gain, defaulted for older recipes. */
+export function recipeResonanceGain(recipe: SessionRecipe): number {
+  return recipe.gains.resonance ?? DEFAULT_RESONANCE_GAIN
+}
+
+function normalizeResonance(
+  raw: unknown,
+): ResonanceParams & { enabled: boolean } {
+  const fallback = createDefaultResonance()
+  // Optional layer: a missing or malformed section never rejects the whole
+  // recipe (older backups have none); it just comes back switched off.
+  if (!isObject(raw)) return fallback
+  const instrument =
+    typeof raw.instrument === 'string' &&
+    RESONANCE_INSTRUMENTS.has(raw.instrument as ResonanceInstrument)
+      ? (raw.instrument as ResonanceInstrument)
+      : fallback.instrument
+  return {
+    enabled: raw.enabled === true,
+    instrument,
+    pitchHz: clampFinite(
+      raw.pitchHz,
+      RESONANCE_PITCH_MIN,
+      RESONANCE_PITCH_MAX,
+      fallback.pitchHz,
+    ),
+    intervalSec: clampFinite(
+      raw.intervalSec,
+      RESONANCE_INTERVAL_MIN,
+      RESONANCE_INTERVAL_MAX,
+      fallback.intervalSec,
+    ),
+    eq: cloneLayerEq(
+      isObject(raw.eq) ? (raw.eq as unknown as LayerEqParams) : null,
+    ),
+  }
+}
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -119,6 +191,7 @@ export function createBlankRecipe(): SessionRecipe {
       brightness: 0.5,
       eq: { ...NEUTRAL_LAYER_EQ },
     },
+    resonance: createDefaultResonance(),
     gains: { ...DEFAULT_GAINS },
     fadeInSec: DEFAULT_FADE_IN_SEC,
     fadeOutSec: DEFAULT_FADE_OUT_SEC,
@@ -226,11 +299,13 @@ export function normalizeRecipe(raw: unknown): SessionRecipe | null {
           : null,
       ),
     },
+    resonance: normalizeResonance(raw.resonance),
     gains: {
       noise: clampGain(raw.gains.noise, DEFAULT_GAINS.noise),
       tone: clampGain(raw.gains.tone, DEFAULT_GAINS.tone),
       beat: clampGain(raw.gains.beat, DEFAULT_GAINS.beat),
       nature: clampGain(raw.gains.nature, DEFAULT_GAINS.nature),
+      resonance: clampGain(raw.gains.resonance, DEFAULT_RESONANCE_GAIN),
     },
     fadeInSec: clampFade(raw.fadeInSec, DEFAULT_FADE_IN_SEC),
     fadeOutSec: clampFade(raw.fadeOutSec, DEFAULT_FADE_OUT_SEC),

@@ -423,6 +423,27 @@ export default function HomePage() {
           </div>
         </div>
 
+        {presetCategory === 'healing' && (
+          <aside
+            className="healing-intro"
+            aria-labelledby="healing-intro-title"
+          >
+            <h3 id="healing-intro-title">{messages.home.healing.title}</h3>
+            <p>{messages.home.healing.lede}</p>
+            <ul>
+              <li>{messages.home.healing.bowls}</li>
+              <li>{messages.home.healing.binaural}</li>
+              <li>{messages.home.healing.forks}</li>
+              <li>{messages.home.healing.solfeggio}</li>
+              <li>{messages.home.healing.nature}</li>
+            </ul>
+            <p>{messages.home.healing.intention}</p>
+            <p className="healing-intro-note">
+              {messages.home.healing.disclaimer}
+            </p>
+          </aside>
+        )}
+
         {filteredSystemPresets.length === 0 ? (
           <p className="preset-empty" role="status">
             {messages.home.noPresetMatches}

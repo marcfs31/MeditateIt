@@ -9,7 +9,7 @@ import {
 } from './backgroundOutput'
 import { silentWavDataUri } from './silentAudio'
 import { isIosLikeDevice } from '../pwa/iosA2hs'
-import { DEFAULT_ENGINE_PARAMS, FREQ, GAIN, RAMP_SEC } from './constants'
+import { DEFAULT_ENGINE_PARAMS, FREQ, GAIN, RAMP_SEC, RESONANCE } from './constants'
 import { LayerBank } from './LayerBank'
 import { normalizeLayerEq } from './LayerEq'
 import { ensureNoiseWorklet } from './noiseWorklet'
@@ -21,6 +21,7 @@ import type {
   EngineParamsPatch,
   NatureParams,
   NoiseParams,
+  ResonanceParams,
   ToneParams,
 } from './types'
 import { BINAURAL_REQUIRES_HEADPHONES } from './types'
@@ -271,6 +272,10 @@ export class AudioEngine {
     this.setParams({ nature: patch })
   }
 
+  setResonance(patch: Partial<ResonanceParams>): void {
+    this.setParams({ resonance: patch })
+  }
+
   private ensureGraph(): void {
     if (this.ctx) return
 
@@ -399,6 +404,7 @@ function normalizeParams(params: EngineParams): EngineParams {
     tone: params.tone,
     beat: params.beat,
     nature: params.nature,
+    resonance: params.resonance,
   })
 }
 
@@ -496,6 +502,33 @@ function mergeParams(
       eq: normalizeLayerEq({
         ...base.nature.eq,
         ...patch.nature?.eq,
+      }),
+    },
+    resonance: {
+      ...base.resonance,
+      ...patch.resonance,
+      instrument:
+        (patch.resonance?.instrument ?? base.resonance.instrument) === 'fork'
+          ? 'fork'
+          : 'bowl',
+      gain: clamp(
+        patch.resonance?.gain ?? base.resonance.gain,
+        0,
+        GAIN.resonanceMax,
+      ),
+      pitchHz: clamp(
+        patch.resonance?.pitchHz ?? base.resonance.pitchHz,
+        RESONANCE.pitchMin,
+        RESONANCE.pitchMax,
+      ),
+      intervalSec: clamp(
+        patch.resonance?.intervalSec ?? base.resonance.intervalSec,
+        RESONANCE.intervalMin,
+        RESONANCE.intervalMax,
+      ),
+      eq: normalizeLayerEq({
+        ...base.resonance.eq,
+        ...patch.resonance?.eq,
       }),
     },
   }

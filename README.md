@@ -1,6 +1,6 @@
 # MeditateIt
 
-Local-first generative meditation soundscapes — noise beds, named tones (Hz), binaural/isochronic beats, and nature layers you shape in the browser. Vite + React + TypeScript, installable as a PWA.
+Local-first generative meditation soundscapes — noise beds, named tones (Hz), binaural/isochronic beats, nature layers, and singing bowl / tuning fork strikes you shape in the browser. Vite + React + TypeScript, installable as a PWA.
 
 **Live:** [https://marcfs31.github.io/MeditateIt/](https://marcfs31.github.io/MeditateIt/)
 
@@ -8,9 +8,10 @@ Not a medical device. Copy stays in listening / wellness language (softened labe
 
 ## Features
 
-- **Generative audio engine** — layered noise (white / pink / brown), tone (named Hz / Solfeggio ids), beat (binaural or isochronic), nature (rain / forest / shore / wind), per-layer EQ, fades, ~2s crossfade when switching while playing
-- **50 categorized system presets** — browse chips: focus, sleep, calm, nature, beats, tones (clone any into a local user preset)
-- **Sequences** — 3 multi-stage system paths with auto-advance + crossfade; pause freezes the stage timer; save a copy as your own (no stage editor yet)
+- **Generative audio engine** — layered noise (white / pink / brown), tone (named Hz / Solfeggio ids), beat (binaural or isochronic), nature (rain / forest / shore / wind), bowls & forks (synthesized Himalayan singing bowl or tuning fork strikes at a chosen pitch and pace), per-layer EQ, fades, ~2s crossfade when switching while playing
+- **58 categorized system presets** — browse chips: focus, sleep, calm, sound healing, nature, beats, tones (clone any into a local user preset)
+- **Sound healing** — a category of presets that combine bowls, tuning forks, Solfeggio tones, beats and nature by listening intention (rest, clarity, balance, full sound bath), with a short in-app guide
+- **Sequences** — 4 multi-stage system paths (including a sound healing journey) with auto-advance + crossfade; pause freezes the stage timer; save a copy as your own (no stage editor yet)
 - **Themes** — light, dark, dusk, mist, forest, or follow system (`prefers-color-scheme`); theme-color updates with the chrome
 - **5 locales** — English, Español, Català, Français, Português (endonym picker in the header)
 - **Header chrome** — language flag, theme control, and settings gear on every route
@@ -59,6 +60,7 @@ subgraph group_audio["Audio engine"]
   node_tone["ToneLayer<br/>[ToneLayer.ts]"]
   node_beat["BeatLayer<br/>[BeatLayer.ts]"]
   node_nature["NatureLayer<br/>[NatureLayer.ts]"]
+  node_resonance["ResonanceLayer (bowls / forks)<br/>[ResonanceLayer.ts]"]
   node_crossfade["Crossfade + Media Session<br/>[crossfade / mediaSession]"]
 end
 
@@ -96,6 +98,7 @@ node_engine --> node_noise
 node_engine --> node_tone
 node_engine --> node_beat
 node_engine --> node_nature
+node_engine --> node_resonance
 node_engine --> node_crossfade
 node_settings --> node_backup
 node_prefs --> node_theme
@@ -122,7 +125,7 @@ npm run lint     # oxlint
 npm test         # pure *.check.ts harness (storage, recipe/EQ, i18n, CSP smoke)
 ```
 
-`npm test` runs every `*.check.ts` via `tsx`. Covers backup parse/normalize, erase-all + retention purge, crossfade/EQ clamps, layer restart during a fade-out, softened i18n copy (no medical claims), and CSP asserts on `index.html` / `public/_headers` (and `dist/index.html` when a build is present). No browser or Playwright.
+`npm test` runs every `*.check.ts` via `tsx`. Covers backup parse/normalize, erase-all + retention purge, crossfade/EQ clamps, layer restart during a fade-out, bowl / tuning fork strike shapes and scheduling, older recipes without the bowls & forks layer, softened i18n copy (no medical claims), and CSP asserts on `index.html` / `public/_headers` (and `dist/index.html` when a build is present). No browser or Playwright.
 
 ## App routes
 

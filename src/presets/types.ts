@@ -16,6 +16,11 @@ export interface LayerGains {
   tone: number
   beat: number
   nature: number
+  /**
+   * Sound healing layer (bowls / forks). Optional so recipes saved before
+   * 1.5.0 still load; {@link normalizeRecipe} always fills it in.
+   */
+  resonance?: number
 }
 
 /**
@@ -77,11 +82,30 @@ export interface NatureParams {
   eq?: LayerEqParams
 }
 
+/** Struck resonant instruments for the sound healing layer. */
+export type ResonanceInstrument = 'bowl' | 'fork'
+
+export interface ResonanceParams {
+  /** `"bowl"` (Himalayan singing bowl) or `"fork"` (tuning fork). */
+  instrument: ResonanceInstrument
+  /** Fundamental pitch in Hz (60–1000). */
+  pitchHz: number
+  /** Average seconds between strikes (5–60). */
+  intervalSec: number
+  /** Omit → neutral (0 / 0 / 0) */
+  eq?: LayerEqParams
+}
+
 export interface SessionRecipe {
   noise: NoiseParams & { enabled: boolean }
   tone: ToneParams & { enabled: boolean }
   beat: BeatParams & { enabled: boolean }
   nature: NatureParams & { enabled: boolean }
+  /**
+   * Sound healing layer. Optional so older saved recipes and backups stay
+   * valid; {@link normalizeRecipe} fills a disabled default when missing.
+   */
+  resonance?: ResonanceParams & { enabled: boolean }
   gains: LayerGains
   fadeInSec: number
   fadeOutSec: number

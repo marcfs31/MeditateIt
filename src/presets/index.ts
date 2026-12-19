@@ -15,6 +15,8 @@ export type {
   Preset,
   PresetCategoryId,
   PresetSource,
+  ResonanceInstrument,
+  ResonanceParams,
   SessionRecipe,
   ToneParams,
   ThemeId,
@@ -32,11 +34,15 @@ export {
   cloneLayerEq,
   cloneRecipe,
   createBlankRecipe,
+  createDefaultResonance,
   DEFAULT_FADE_IN_SEC,
+  DEFAULT_RESONANCE_GAIN,
   DEFAULT_FADE_OUT_SEC,
   DEFAULT_GAINS,
   isValidRecipe,
   normalizeRecipe,
+  recipeResonance,
+  recipeResonanceGain,
 } from './recipe.ts'
 
 export {

@@ -3,6 +3,8 @@
 export type NoiseKind = 'white' | 'pink' | 'brown'
 export type BeatMode = 'off' | 'binaural' | 'isochronic'
 export type NatureSoundId = 'rain' | 'shore' | 'wind' | 'forest'
+/** Struck resonant instruments for the sound healing layer. */
+export type ResonanceInstrument = 'bowl' | 'fork'
 export type AudioEngineStatus = 'idle' | 'running' | 'unavailable'
 
 /**
@@ -81,6 +83,22 @@ export interface NatureParams {
   eq: LayerEqParams
 }
 
+/**
+ * Struck-instrument layer: synthesized singing bowl or tuning fork strikes
+ * that ring out and decay, repeated every `intervalSec` (with slight
+ * human-like variation). No samples.
+ */
+export interface ResonanceParams {
+  enabled: boolean
+  instrument: ResonanceInstrument
+  /** Fundamental pitch in Hz. */
+  pitchHz: number
+  /** Average seconds between strikes. */
+  intervalSec: number
+  gain: number
+  eq: LayerEqParams
+}
+
 export interface EngineParams {
   masterGain: number
   fadeInSec: number
@@ -89,6 +107,7 @@ export interface EngineParams {
   tone: ToneParams
   beat: BeatParams
   nature: NatureParams
+  resonance: ResonanceParams
 }
 
 export type EngineParamsPatch = {
@@ -99,6 +118,7 @@ export type EngineParamsPatch = {
   tone?: Partial<ToneParams>
   beat?: Partial<BeatParams>
   nature?: Partial<NatureParams>
+  resonance?: Partial<ResonanceParams>
 }
 
 /** Documented constraint for binaural mode (UI + headphone dialog). */
